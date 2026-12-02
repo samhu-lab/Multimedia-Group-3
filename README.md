@@ -1,4 +1,6 @@
 # Multimedia-Group-3
+
+## Submission checklist
 - [ ] The homepage, individual pages, resource library, and team contributions are complete.
 - [ ] Each page includes the required resources, credits, illustration, synthesis, applications, contextual links, reflection, and AI statement.
 - [ ] The public website opens without sign-in; images, citations and links work.
