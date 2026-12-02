@@ -22,6 +22,17 @@
 | **8.作者署名與反思內容** | 清楚標記學生姓名、學號與負責章節，並列出關鍵學習心得、一項技術限制或常見迷思，以及一項經過查證的技術主張。 |
 
 
+## Website Organization and Submission
+| 項目 (Item) | 英文原文 (Original English Requirement) | 中文對照說明 (Chinese Translation / Explanation) |
+| --- | --- | --- |
+| **首頁 (Homepage)** | **Homepage:** introduce the group theme, learning objectives, six-section learning map, student names, and navigation. | **首頁：** 介紹小組主題、學習目標、六章節學習地圖、組員姓名及網站導覽。 |
+| **個別技術頁面 (Individual Pages)** | **Individual pages:** follow Section 3 requirements; use headings, short paragraphs, links, tables, and diagrams that are understandable without the presentation. | **個別頁面：** 遵循第三節各項規範；運用標題、短段落、連結、表格與圖表，使讀者即使不看口頭簡報也能讀懂。 |
+| **資源庫 (Resource Library)** | **Resource library:** provide an organized index of the group’s cited papers, standards, tutorials, and implementations. Duplicate links across pages can be consolidated here but each page still needs its annotations. | **資源庫：** 系統化索引全組所引用的論文、標準、教學與實作資源。跨頁重複的連結可在此整合，但各個別頁面仍須保留其詳細註解。 |
+| **團隊貢獻紀錄 (Team Contributions)** | **Team contributions:** identify each member’s assigned section, diagrams, resource selection, comparisons, editing, and peer review. | **團隊貢獻表：** 明確記錄每位成員負責的章節、圖表製作、資源挑選、比較整理、編輯潤飾與同儕審查。 |
+| **公開發布設定 (Publication)** | **Publication:** the website must be readable by the instructor without special access or sign-in requests; test the public URL in a private browser window. | **公開發布：** 網站必須能讓授課教師直接瀏覽，無需特殊權限或登入申請；請在無痕視窗中測試該公開網址。 |
+| **平台繳交方式 (Submission)** | **Submission:** upload one URL through the course portal, together with the group number, project title, member names/IDs, and platform. No separate PDF report or GitHub repository is mandatory. | **作業繳交：** 由代表在課程平台繳交一個網站 URL，並附上組別、專題題目、組員姓名/學號以及所使用的建站平台。不強制繳交獨立的 PDF 報告或 GitHub 程式庫。 |
+| **AI 與來源使用聲明 (AI & Source Statement)** | **AI and Source Use statement:** Each student must include a brief “AI and Source Use” statement describing which tools were used and for what purpose. (AI output is not itself an authoritative source.) | **AI 與來源使用聲明：** 每位學生皆須包含簡短聲明，說明使用了哪些工具及其具體用途。（AI 產出本身不得作為權威來源）。 |
+
 
 
 ## Submission checklist
