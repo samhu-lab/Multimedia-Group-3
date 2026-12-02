@@ -12,7 +12,6 @@
 | **Internal links** | At least two contextual links to fellow students’ pages, with an explanation of the conceptual relationship; menu links do not count. |
 | **Authorship and reflection** | Display student name/ID and section ownership, plus key learning points, one limitation/misconception, and a verified claim. |
 | 規格項目 | 詳細要求說明 |
-| :--- | :--- |
 | **原創說明文字** | 總長度約 400–600 字，其中包含 100–150 字的個人學習反思（作為指引，非死板上限）。 |
 | **策展外部資源（至少 5 項）** | 挑選具可信度的出版品、標準、技術文件、教學、軟體或應用。每項資源都必須附上詳細註解，載明：(a) 完整標題與作者/機構、(b) 資源類型與年份、(c) 有效的 DOI/URL、(d) 支援的具體技術概念、(e) 推薦學習者閱讀的具體原因（不能只附網址清單）。 |
 | **權威首手資料（至少 1 篇）** | 包含至少一篇學術期刊/會議論文、技術標準或同等權威的參考資料，適用時需標註 DOI（否則提供官方有效 URL）。 |
