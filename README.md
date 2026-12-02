@@ -22,7 +22,7 @@
 | **8.作者署名與反思內容** | 清楚標記學生姓名、學號與負責章節，並列出關鍵學習心得、一項技術限制或常見迷思，以及一項經過查證的技術主張。 |
 
 
-## Website Organization and Submission
+## Website Organization and Submission (delete while finish)
 | 項目 (Item) | 英文原文 (Original English Requirement) | 中文對照說明 (Chinese Translation / Explanation) |
 | --- | --- | --- |
 | **首頁 (Homepage)** | **Homepage:** introduce the group theme, learning objectives, six-section learning map, student names, and navigation. | **首頁：** 介紹小組主題、學習目標、六章節學習地圖、組員姓名及網站導覽。 |
