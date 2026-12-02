@@ -1,7 +1,7 @@
 # Multimedia-Group-3
 
 # Notice
-Resource curation, technical explanation, documentation; <u>no experiment or code required<u>
+Resource curation, technical explanation, documentation; _no experiment or code required_
 
 ## Webpage Specification (delete while finish)
 | 項目 (Item) | 英文原文 (Original English Requirement) | 中文對照說明 (Chinese Translation / Explanation) |
