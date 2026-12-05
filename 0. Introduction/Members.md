@@ -8,7 +8,7 @@
 | 1130309 | 黃睿竑 | 4. Frequency-Domain Transformations |
 | 1130328 | 廖翊程 | 5. Color-Space Transformations |
 
-6. Efficient Multimedia Processing    idontknow
+6. Efficient Multimedia Processing                        idontknow
 
 
 
