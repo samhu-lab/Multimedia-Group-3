@@ -31,6 +31,7 @@ No experiment or code required
 | **平台繳交方式 (Submission)** | **Submission:** upload one URL through the course portal, together with the group number, project title, member names/IDs, and platform. No separate PDF report or GitHub repository is mandatory. | **作業繳交：** 由代表在課程平台繳交一個網站 URL，並附上組別、專題題目、組員姓名/學號以及所使用的建站平台。不強制繳交獨立的 PDF 報告或 GitHub 程式庫。 |
 | **AI 與來源使用聲明 (AI & Source Statement)** | **AI and Source Use statement:** Each student must include a brief “AI and Source Use” statement describing which tools were used and for what purpose. (AI output is not itself an authoritative source.) | **AI 與來源使用聲明：** 每位學生皆須包含簡短聲明，說明使用了哪些工具及其具體用途。（AI 產出本身不得作為權威來源）。 |
 
+## Web Layout
 ```text
 Home / 首頁
 ├── Topic, learning objectives, members, navigation / 主題、學習目標、成員與導覽
