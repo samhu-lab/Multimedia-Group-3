@@ -37,7 +37,7 @@
         DFT (Discrete Fourier Transform) uses complex exponential functions. We can read the magnitude and phase of each frequency component from its coefficients to study repeating patterns or interference. The DFT treats the image as if it repeats. If the brightness changes suddenly where opposite edges meet, this can add high-frequency components.
         </p>
         <p style="margin-bottom: 1em;">
-        DCT (Discrete Cosine Transform) uses cosine functions of different frequencies to describe how brightness changes within an image block. In blocks where brightness changes slowly, most of the energy is usually in a few low-frequency coefficients. Baseline JPEG applies the DCT to each 8 × 8 block, then quantizes and encodes the resulting coefficients to reduce the amount of data.
+        DCT (Discrete Cosine Transform) uses cosine functions of different frequencies to describe how brightness changes within an image block. In blocks where brightness changes slowly, most of the energy is usually in a few low-frequency coefficients. Baseline JPEG applies the DCT to each 8*8 block, then quantizes and encodes the resulting coefficients to reduce the amount of data.
         <p>
         DWT (Discrete Wavelet Transform) splits an image into a rough version (LL) and details in three directions (LH, HL, and HH). By splitting the LL part again, we can see local details at different scales. In JPEG 2000, processing the whole image as a single tile avoids the seams that can appear when multiple tiles are compressed separately at low bit rates.
         
