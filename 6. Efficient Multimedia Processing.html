@@ -27,7 +27,7 @@
         An image processing pipeline starts with a frame captured by a camera or a decoded image. We can resize the image, change its format, and then apply filtering or geometric correction. After processing, we can display and save the result or pass it to another program. Each step takes time, so when filtering takes up a large part of the processing time, speeding it up can reduce the total time.
         </p>
         <p style="margin-bottom: 1em;">
-        Different algorithms can affect how much computation is needed for the same step. In Chapter 4, the DFT can identify the frequencies of repeating stripes, and the FFT can calculate the same DFT coefficients more efficiently. Resolution also affects the amount of data. A 512 × 512 image has only one quarter as many pixels as a 1024 × 1024 image. If we only need a preview, a smaller image may be enough. If we need to read small text in the image, we may need a higher resolution.
+        Different algorithms can affect how much computation is needed for the same step. In Chapter 4, the DFT can identify the frequencies of repeating stripes, and the FFT can calculate the same DFT coefficients more efficiently. Resolution also affects the amount of data. A 512*512 image has only one quarter as many pixels as a 1024*1024 image. If we only need a preview, a smaller image may be enough. If we need to read small text in the image, we may need a higher resolution.
         </p>
         <p>
         Memory access also affects processing time. Each step needs to read pixel values. A GPU can process many pixels at the same time, but transferring images between the CPU and GPU also takes time. If several steps run on the GPU, keeping the intermediate images there can reduce data transfers.
