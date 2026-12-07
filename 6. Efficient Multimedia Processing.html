@@ -50,10 +50,7 @@
               <strong>Figure 6-1. Image Processing Pipeline</strong>
           
               <p>
-                The pipeline starts by capturing or decoding an image. The image can
-                then be resized or converted before it is processed on the CPU or GPU.
-                If the GPU needs the image data to be transferred, that transfer adds
-                to the time from input to output.
+                The image processing pipeline begins with capturing or decoding an image. Then, we can resize the image or convert its format as needed, and finally process it using the CPU or GPU. If the image data needs to be transferred to the GPU, this transfer time also needs to be included in the total time from input to output.
               </p>
           
               <p style="margin-bottom: 0; font-size: 0.9em;">
@@ -70,7 +67,7 @@
           <tr>
             <th>Processing decision</th>
             <th>Benefit</th>
-            <th>Trade-off</th>
+            <th>Trade-off or limitation</th>
           </tr>
           <tr>
             <td>Use an FFT to calculate the DFT</td>
