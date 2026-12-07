@@ -78,8 +78,27 @@
         </p>
         <h2>實際應用</h2>
         <ol>
-          <li>案例一：待填；來源與支持的主張：待填。</li>
-          <li>案例二：待填；來源與支持的主張：待填。</li>
+          <li>
+            <strong>Reducing Repeating Stripe Noise (DFT)</strong>
+            <p>
+              In the OpenCV example, repeating stripe noise appears as bright spots in the
+              frequency spectrum. A notch filter reduces the frequencies around these spots.
+              After an inverse DFT, the stripes are less visible in the resulting image.
+              The tutorial shows the original image, its spectrum, and the result after filtering.
+              <a href="https://docs.opencv.org/4.9.0/d2/d0b/tutorial_periodic_noise_removing_filter.html">OpenCV – Periodic Noise Removing Filter</a>
+            </p>
+          </li>
+
+          <li>
+            <strong>Compressing an Image with Baseline JPEG (DCT)</strong>
+            <p>
+              Baseline JPEG uses the DCT to turn the 64 values in an 8 × 8 block into
+              64 coefficients. Quantization can turn some small coefficients into zeros.
+              The encoder can then use fewer bits to store a run of zeros. Annex F
+              describes these steps and how JPEG encodes consecutive zeros.
+              <a href="https://www.w3.org/Graphics/JPEG/itu-t81.pdf#page=91">JPEG T.81 – Annex F</a>
+            </p>
+          </li>
         </ol>
       </section>
       <section>
