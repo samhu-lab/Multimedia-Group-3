@@ -65,20 +65,42 @@
             </figcaption>
           </figure>
         
-        <h2>比較或結構化摘要</h2>
+        <h2>比較或結構化摘要(Comparison or Structured Summary)</h2>
         <table>
           <tr>
-            <th>比較項目</th>
-            <th>方法 A</th>
-            <th>方法 B</th>
+            <th>Processing decision</th>
+            <th>Benefit</th>
+            <th>Trade-off</th>
           </tr>
           <tr>
-            <td>待填</td>
-            <td>待填</td>
-            <td>待填</td>
+            <td>Use an FFT to calculate the DFT</td>
+            <td>Calculates the same DFT coefficients with fewer operations than direct calculation.</td>
+            <td>The actual speed depends on the input size and implementation.</td>
+          </tr>
+          <tr>
+            <td>Resize the image before processing</td>
+            <td>The later steps have fewer pixels to process.</td>
+            <td>Small details, such as fine text, may become harder to see.</td>
+          </tr>
+          <tr>
+            <td>Keep intermediate images on the GPU</td>
+            <td>Reduces data transfers when several steps run on the GPU.</td>
+            <td>The intermediate images take up GPU memory.</td>
+          </tr>
+          <tr>
+            <td>Keep only the latest camera frame</td>
+            <td>Prevents older frames from piling up while the current frame is being analyzed.</td>
+            <td>Some frames are skipped when the analyzer falls behind.</td>
           </tr>
         </table>
-        <p>表格資料來源：待填。</p>
+        
+        <p>
+          <strong>References</strong>
+          <a href="https://web.stanford.edu/class/cme324/classics/cooley-tukey.pdf">Cooley and Tukey – FFT paper</a>、
+          <a href="https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html">OpenCV – Geometric Image Transformations</a>、
+          <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#data-transfer-between-host-and-device">NVIDIA CUDA – Section 10.1</a>、
+          <a href="https://developer.android.com/media/camera/camerax/analyze">Android CameraX – Image Analysis</a>
+        </p>
         <h2>實際應用</h2>
         <ol>
           <li>案例一：待填；來源與支持的主張：待填。</li>
