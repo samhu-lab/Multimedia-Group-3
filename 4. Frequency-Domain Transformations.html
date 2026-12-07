@@ -22,16 +22,24 @@
       <section>
         <h2>章節主題與負責人(Chapter Topics and Leads)</h2>
         <p>章節名稱(Chapter title)：Frequency-Domain Transformations｜姓名：黃睿竑(Ruei Hong Huang)｜學號：1130309</p>
-        <h2>核心概念</h2>
+        <h2>核心概念(Core Concepts)</h2>
         <p style="margin-bottom: 1em;">
         After sampling and quantization, a digital image can be represented by the positions and values of its pixels. This is how an image is represented in the spatial domain. When we move to the frequency domain, we can see how quickly brightness changes across the image and how strong each frequency component is.
         </p>
         <p style="margin-bottom: 1em;">
         Take black text on a white background as an example. The brightness is almost constant within the white background and within the black strokes. These smooth areas are dominated by low-frequency components. When we move from inside a letter to the white background, the brightness changes from black to white over a very short distance. Because of this sharp change, the edges contain more high-frequency components. The same idea applies to fine, closely spaced patterns.
         </p>
-        <p>
+        <p style="margin-bottom: 1em;">
         Some types of noise look like tiny black dots in the image. If we reduce the high-frequency components, the dots may become lighter. Brightness also changes quickly at the edges of letters, so reducing the high-frequency components may make the text blurry as well. Whether this method works depends on which frequencies contain most of the noise.
         </p>
+        <p style="margin-bottom: 1em;">
+        DFT, DCT, and DWT<br>
+        DFT (Discrete Fourier Transform) uses complex exponential functions. We can read the magnitude and phase of each frequency component from its coefficients to study repeating patterns or interference. The DFT treats the image as if it repeats. If the brightness changes suddenly where opposite edges meet, this can add high-frequency components.
+        </p>
+        <p style="margin-bottom: 1em;">
+        DCT (Discrete Cosine Transform) uses cosine functions of different frequencies to describe how brightness changes within an image block. In blocks where brightness changes slowly, most of the energy is usually in a few low-frequency coefficients. Baseline JPEG applies the DCT to each 8 × 8 block, then quantizes and encodes the resulting coefficients to reduce the amount of data.
+        <p>
+        DWT (Discrete Wavelet Transform) splits an image into a rough version (LL) and details in three directions (LH, HL, and HH). By splitting the LL part again, we can see local details at different scales. In JPEG 2000, processing the whole image as a single tile avoids the seams that can appear when multiple tiles are compressed separately at low bit rates.
         
         <h2>自製概念圖(Self-created Concept Map)</h2>
         <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start;">
