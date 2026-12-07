@@ -24,13 +24,13 @@
         <p>章節名稱(Chapter title)：Efficient Multimedia Processing｜姓名：黃睿竑(Ruei Hong Huang)｜學號：1130309</p>
         <h2>核心概念(Core Concepts)</h2>
         <p style="margin-bottom: 1em;">
-        An image processing pipeline starts with a camera frame or a decoded image. The pipeline may resize the image, convert its format, and apply a filter or a geometric correction. The result can then be displayed, saved, or passed to another program. Each step takes time, so a faster filter helps most when filtering is a major part of the total delay
+        An image processing pipeline starts with a frame captured by a camera or a decoded image. We can resize the image, change its format, and then apply filtering or geometric correction. After processing, we can display and save the result or pass it to another program. Each step takes time, so when filtering takes up a large part of the processing time, speeding it up can reduce the total time.
         </p>
         <p style="margin-bottom: 1em;">
-        Algorithm choice changes how much work a step requires. In Chapter 4, the DFT reveals the frequencies of repeating stripes. An FFT calculates the same DFT coefficients more efficiently. Resolution changes how much data enters the later steps. A 512*512 image has one quarter as many pixels as a 1024*1024 image. A smaller image may be enough for a preview, while a task that needs to read small text may require more detail.
+        Different algorithms can affect how much computation is needed for the same step. In Chapter 4, the DFT can identify the frequencies of repeating stripes, and the FFT can calculate the same DFT coefficients more efficiently. Resolution also affects the amount of data. A 512 × 512 image has only one quarter as many pixels as a 1024 × 1024 image. If we only need a preview, a smaller image may be enough. If we need to read small text in the image, we may need a higher resolution.
         </p>
         <p>
-        Memory access also affects processing time. Each step reads pixels and may write a new image. A GPU can process many pixels in parallel, but moving images between the CPU and a discrete GPU adds time. When several steps run on the GPU, keeping their intermediate images there can reduce transfers. The full time from input to output gives a better comparison than timing the main operation alone.
+        Memory access also affects processing time. Each step needs to read pixel values. A GPU can process many pixels at the same time, but transferring images between the CPU and GPU also takes time. If several steps run on the GPU, keeping the intermediate images there can reduce data transfers.
         </p>
         
         <h2>自製概念圖(Self-created Concept Map)</h2>
