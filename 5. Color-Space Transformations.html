@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>第 5 章｜章節名稱待填｜多媒體學習站</title>
+    <title>第 5 章｜Color-Space Transformations｜多媒體學習站</title>
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <header>
       <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
-      <h1>第 5 章｜章節名稱待填</h1>
+      <h1>第 5 章｜Color-Space Transformations</h1>
       <nav>
         <a href="index.html">Home</a>
         <a href="resources.html">Resource Library</a>
@@ -19,55 +19,192 @@
       </nav>
     </header>
     <main>
-      <section class="notice">這是填寫提示，請以自己的內容取代，並刪除未使用的提示。每頁需各自完成所有要求。</section>
       <section>
-        <h2>章節主題與負責人</h2>
-        <p>章節名稱：待填｜姓名：待填｜學號：待填</p>
-        <h2>核心概念</h2>
-        <p>待填：用自己的話說明技術原理、重要概念及適用情境。</p>
-        <h2>自製概念圖</h2>
-        <p>待填：插入自製圖與圖說，註明使用的素材來源。例：&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</p>
-        <h2>比較或結構化摘要</h2>
+        <h2>章節主題與負責人(Chapter Topics and Leads)</h2>
+        <p>章節名稱(Chapter title)：Color-Space Transformations｜姓名：廖翊程(Yi Cheng Liao)｜學號：1130328</p>
+        <h2>核心概念(Core Concepts)</h2>
+        <p>
+          In an RGB image,each pixel has three values: red, green, and blue. When the photo is converted to grayscale, these three values are combined into one intensity value. We can still see the shape of the pen, but  the grayscale image alone cannot tell us that the pen was blue.
+        </p>
+        <p>
+          HSV describes a color using hue, saturation, and value. Hue tells us whether a color is red, green, or blue, for example. Saturation describes how vivid the color is, and value describesits brightness. To find a blue object in an image, we can select pixels within a blue hue range and use saturation and value to narrow the selection. 
+        </p>
+        <p>
+          In a common JPEG workflow, an RGB image is converted to YCbCr. The Y′ component represents luma, while Cb and Cr carry color-difference information. Once these components are separate, the encoder can keep one luma sample for every pixel and store fewer Cb and Cr samples. Reducing the number of Cb and Cr samples is called chroma subsampling.
+        </p>
+        <h2>自製概念圖(Self-created Concept Map)</h2>
+        <figure>
+          <img src="chroma-subsampling.png"
+            alt="In a 2 × 2 pixel block, the Y′, Cb, and Cr sample counts
+            are 4, 4, and 4 for 4:4:4, and 4, 1, and 1 for 4:2:0."
+            style="display: block; width: 100%; max-width: 800px; height: auto;">
+          <figcaption>
+            <strong>Figure 5-1. Chroma subsampling in a 2 × 2 pixel block.</strong>
+            Each panel shows the same four-pixel area. In 4:4:4, each pixel has
+            its own Y′, Cb, and Cr samples. In 4:2:0, each pixel still has its 
+            own Y′ sample, but the whole block has only one Cb sample and one Cr sample.
+          </figcaption>
+        </figure>
+        <p>
+          Diagram created in MATLAB by Yi Cheng Liao. Sampling patterns are based on
+          <a href="https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering">Microsoft Learn</a>.
+        </p>
+        <h2>比較或結構化摘要 (Comparison of Color Representations)</h2>
         <table>
-          <tr>
-            <th>比較項目</th>
-            <th>方法 A</th>
-            <th>方法 B</th>
-          </tr>
-          <tr>
-            <td>待填</td>
-            <td>待填</td>
-            <td>待填</td>
-          </tr>
+          <thead>
+            <tr>
+              <th scope="col">Representation</th>
+              <th scope="col">What it represents</th>
+              <th scope="col">When to use it</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">RGB</th>
+              <td>Each pixel has red, green, and blue values.</td>
+              <td>Use RGB to display a color photo on a screen.</td>
+            </tr>
+            <tr>
+              <th scope="row">Grayscale</th>
+              <td>Each pixel has one value that describes how light or dark it is.</td>
+              <td>Use grayscale to study light and dark areas when color is unnecessary.</td>
+            </tr>
+            <tr>
+              <th scope="row">HSV</th>
+              <td>Hue describes the color, saturation describes how vivid it is,
+                  and value describes its brightness.</td>
+              <td>Use HSV to select a color in an image, such as a blue object.</td>
+            </tr>
+            <tr>
+              <th scope="row">YCbCr</th>
+              <td>Y′ represents luma. Cb and Cr represent blue and red
+                  color differences.</td>
+              <td>Use YCbCr in JPEG encoding when the color channels
+                  need a lower sampling rate than the luma channel.</td>
+            </tr>
+          </tbody>
         </table>
-        <p>表格資料來源：待填。</p>
-        <h2>實際應用</h2>
+        <h2>實際應用 (Practical Applications)</h2>
         <ol>
-          <li>案例一：待填；來源與支持的主張：待填。</li>
-          <li>案例二：待填；來源與支持的主張：待填。</li>
+          <li>
+            <strong>Finding a Blue Object with HSV</strong>
+            <p>
+              In the OpenCV tutorial, the goal is to find a blue object in a
+              video. The program converts each frame from BGR to HSV and selects
+              the pixels that fall within a chosen range of blue. The result is
+              a black-and-white mask: white marks the selected pixels. Applying
+              this mask to the original frame keeps the blue object visible and
+              turns the rest of the frame black.
+              <a href="https://docs.opencv.org/4.13.0/df/d9d/tutorial_py_colorspaces.html">[3] OpenCV – Changing Colorspaces</a>
+            </p>
+          </li>
+          <li>
+            <strong>Choosing Chroma Subsampling When Saving a JPEG</strong>
+            <p>
+              When saving a color photo as a JPEG with Pillow, we can use the
+              subsampling setting to choose how much color detail to keep.
+              Compare the two rows in Figure 5-1. For the same four pixels,
+              4:4:4 stores four Y′, four Cb, and four Cr samples. With 4:2:0,
+              the encoder keeps all four Y′ samples but stores only one Cb and
+              one Cr sample. This reduces the amount of color data while keeping
+              the same number of pixels in the image.
+              <a href="https://pillow.readthedocs.io/en/stable/reference/JpegPresets.html">[5] Pillow – JPEG Presets</a>
+            </p>
+          </li>
         </ol>
-      </section>
-      <section>
-        <h2>延伸閱讀：至少五項附註資源</h2>
-        <p>每項須附完整標題、作者／組織、類型、年份（如有）、有效 DOI／網址、支持概念和閱讀理由。至少一項須為權威技術資料。</p>
-        <ol>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-        </ol>
-      </section>
-      <section>
-        <h2>與其他章節的關係</h2>
+        <h2>延伸閱讀 (Further Reading)</h2>
         <ul>
-          <li><a href="section-2.html">第 2 章</a>：待填兩者之間的具體概念關係。</li>
-          <li><a href="section-3.html">第 3 章</a>：待填兩者之間的具體概念關係。</li>
+          <li>
+            <p>
+              <strong><a href="https://www.mathworks.com/help/matlab/ref/rgb2gray.html">rgb2gray — Convert RGB image or colormap to grayscale</a></strong><br>
+              MathWorks | MATLAB technical documentation<br>
+              The Algorithms section shows how MATLAB combines red, green, and blue
+              values into one grayscale value. Compare the three weights to see
+              why pure red and pure green appear as different shades of gray.
+            </p>
+          </li>
+        
+          <li>
+            <p>
+              <strong><a href="https://www.mathworks.com/help/matlab/ref/rgb2hsv.html">rgb2hsv — Convert RGB colors to HSV</a></strong><br>
+              MathWorks | MATLAB technical documentation<br>
+              This page explains how an RGB image can be represented using hue,
+              saturation, and value. Read it before the blue-object example to
+              understand what each of the three HSV channels describes.
+            </p>
+          </li>
+        
+          <li>
+            <p>
+              <strong><a href="https://docs.opencv.org/4.13.0/df/d9d/tutorial_py_colorspaces.html">Changing Colorspaces</a></strong><br>
+              OpenCV | Python tutorial, version 4.13.0<br>
+              The Object Tracking section shows how to select a blue object in a
+              video. Compare the black-and-white mask with the final color image
+              to see how the selected pixels are used to extract the object.
+            </p>
+          </li>
+        
+          <li>
+            <p>
+              <strong><a href="https://www.itu.int/rec/T-REC-T.871-201105-I/en">Information technology — Digital compression and coding of continuous-tone still images: JPEG File Interchange Format (JFIF)</a></strong><br>
+              International Telecommunication Union (ITU-T) | Technical standard T.871, 2011<br>
+              This standard describes how JFIF represents color images using YCbCr.
+              Open the English PDF and look for the RGB-to-YCbCr conversion equations
+              to see how the three RGB values contribute to luma and color differences.
+            </p>
+          </li>
+        
+          <li>
+            <p>
+              <strong><a href="https://pillow.readthedocs.io/en/stable/reference/JpegPresets.html">JpegPresets module</a></strong><br>
+              Pillow | Python library documentation<br>
+              This page lists the JPEG subsampling options 4:4:4, 4:2:2, and 4:2:0.
+              Compare the 4:4:4 and 4:2:0 options with Figure 5-1 to connect an
+              encoder setting with the number of samples stored for each channel.
+            </p>
+          </li>
         </ul>
-        <h2>學習反思</h2>
-        <p>待填：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p>
+      </section>
+      <section>
+        <h2>與其他章節的關係 (Connections to Other Chapters)</h2>
+        <ul>
+          <li>
+            <a href="1.%20Digital%20Multimedia%20Representation.html">Chapter 1 – Digital Multimedia Representation</a>
+            explains how sampling and quantization represent an image as a grid of
+            pixels with numerical values. This chapter builds on that idea by showing
+            how the same pixel can be described using RGB or HSV values.
+          </li>
+          <li>
+            <a href="4.%20Frequency-Domain%20Transformations.html">Chapter 4 – Frequency-Domain Transformations</a>
+            explains how baseline JPEG applies the DCT to an 8 × 8 block.
+            In the JPEG example on this page, RGB is first converted to YCbCr.
+            The DCT then describes how the values in each component change across
+            a block.
+          </li>
+        </ul>
+        <h2>學習反思 (Learning Reflection)</h2>
+        <p>
+          Drawing Figure 5-1 in MATLAB helped me understand what the numbers
+          in 4:2:0 mean. I drew the same four-pixel area in both rows. When
+          I compared them, I could see that both rows had four luma samples,
+          but the second row had only one Cb sample and one Cr sample.
+          A common misunderstanding is that converting RGB to YCbCr
+          automatically reduces the number of samples. The conversion changes
+          how color is represented. Chroma subsampling is the step that
+          reduces the number of color samples. The
+          <a href="https://pillow.readthedocs.io/en/stable/reference/JpegPresets.html">Pillow documentation</a>
+          lists 4:4:4, 4:2:2, and 4:2:0 as JPEG options. This helped me connect
+          the two rows in my diagram to settings used in real software.
+        </p>
         <h2>AI and Source Use</h2>
-        <p>待填：使用的 AI 工具與用途；若未使用也請註明，並說明如何查證資料。</p>
+        <p>
+          I used ChatGPT to help me understand color-space transformations and
+          find technical sources for this chapter. It helped me understand what
+          each source explains and how it relates to my topic. I also used
+          ChatGPT to translate my ideas from Chinese into English,
+          and get suggestions for the page layout.It also
+          teaches me how to write MATLAB code for picture.
+        </p>
       </section>
     </main>
     <footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer>
