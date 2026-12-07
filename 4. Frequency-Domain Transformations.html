@@ -76,7 +76,7 @@
           <a href="https://www.w3.org/Graphics/JPEG/itu-t81.pdf#page=91">JPEG T.81 – Annex F</a> 、
           <a href="https://documents.dcimovies.com/DCSS/release/1.4.5/Digital-Cinema-System-Specification-1.4.5.pdf#page=29">DCI Digital Cinema System Specification – Section 4</a>
         </p>
-        <h2>實際應用</h2>
+        <h2>實際應用(Practical Applications)</h2>
         <ol>
           <li>
             <strong>Reducing Repeating Stripe Noise(DFT)</strong>
@@ -109,8 +109,11 @@
             NumPy Developers ｜
             Technical documentation ｜
             <a href="https://numpy.org/doc/stable/reference/routines.fft.html">NumPy documentation</a> ｜
-            Explains the magnitude and phase of DFT coefficients. ｜
-            The two-dimensional DFT section shows how frequency components describe brightness changes along the two directions of an image.
+            After applying the DFT, we can use the coefficients to see how strong each
+            frequency component is and what its phase is. ｜
+            This source explains the 2D DFT. It helps me understand how brightness
+            changes horizontally and vertically in an image, and how spatial
+            frequencies can represent those changes.
           </li>
         
           <li>
@@ -118,8 +121,11 @@
             Karpushin Vladislav ｜
             OpenCV 4.9.0 tutorial (2023) ｜
             <a href="https://docs.opencv.org/4.9.0/d2/d0b/tutorial_periodic_noise_removing_filter.html">OpenCV tutorial</a> ｜
-            Shows how a notch filter can reduce repeating noise in the frequency domain. ｜
-            The original image, its spectrum, and the filtered image let you compare the results before and after filtering.
+            If an image has repeating stripes caused by interference, we can first find
+            the frequencies that match the stripes. We can then use a notch filter to
+            reduce those frequency components. ｜
+            The tutorial shows the original image, its frequency spectrum, and the
+            filtered image, so we can compare them to see whether the stripes changed.
           </li>
         
           <li>
@@ -127,8 +133,10 @@
             CCITT (now ITU-T) ｜
             T.81 technical standard (1992) ｜
             <a href="https://www.w3.org/Graphics/JPEG/itu-t81.pdf#page=91">T.81 PDF, Annex F</a> ｜
-            Describes the 8 × 8 DCT, quantization, and encoding steps in baseline JPEG. ｜
-            Annex F makes it clear where the DCT fits in the JPEG compression process.
+            Baseline JPEG first applies the DCT to each 8 × 8 block, then quantizes
+            and encodes the resulting coefficients. ｜
+            Annex F shows where the DCT fits into the compression process and how
+            JPEG uses fewer bits to store consecutive zeros.
           </li>
         
           <li>
@@ -136,8 +144,10 @@
             PyWavelets Developers ｜
             Technical documentation ｜
             <a href="https://pywavelets.readthedocs.io/en/latest/ref/2d-dwt-and-idwt.html">PyWavelets documentation</a> ｜
-            Explains how a 2D DWT produces an approximation and three sets of details. ｜
-            The examples show how further splitting the approximation gives details at different scales.
+            The 2D DWT splits an image into a rough version of the image and details
+            in three different directions. ｜
+            The examples make it easier to understand why splitting the rough version
+            again lets us see details at different scales.
           </li>
         
           <li>
@@ -145,10 +155,12 @@
             Digital Cinema Initiatives, LLC ｜
             Industry specification (2024) ｜
             <a href="https://documents.dcimovies.com/DCSS/release/1.4.5/Digital-Cinema-System-Specification-1.4.5.pdf#page=29">DCI specification, Section 4</a> ｜
-            Specifies JPEG 2000 for digital cinema and requires support for the
-            9/7 inverse wavelet transform in decoders. ｜
-            Section 4 shows how wavelet transforms are used in a real digital cinema system.
+            DCI requires JPEG 2000 to compress digital cinema images, and decoders
+            must also support the 9/7 inverse wavelet transform. ｜
+            Section 4 helps us see which step uses the wavelet transform to reconstruct
+            movie frames for playback in theaters.
           </li>
+        </ol>
         </ol>
       </section>
       <section>
