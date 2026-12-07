@@ -29,17 +29,9 @@
         <p style="margin-bottom: 1em;">
         Take black text on a white background as an example. The brightness is almost constant within the white background and within the black strokes. These smooth areas are dominated by low-frequency components. When we move from inside a letter to the white background, the brightness changes from black to white over a very short distance. Because of this sharp change, the edges contain more high-frequency components. The same idea applies to fine, closely spaced patterns.
         </p>
-        <p style="margin-bottom: 1em;">
+        <p>
         Some types of noise look like tiny black dots in the image. If we reduce the high-frequency components, the dots may become lighter. Brightness also changes quickly at the edges of letters, so reducing the high-frequency components may make the text blurry as well. Whether this method works depends on which frequencies contain most of the noise.
         </p>
-        <p style="margin-bottom: 1em;">
-        <h3>DFT, DCT, and DWT</h3>
-        DFT (Discrete Fourier Transform) uses complex exponential functions. We can read the magnitude and phase of each frequency component from its coefficients to study repeating patterns or interference. The DFT treats the image as if it repeats. If the brightness changes suddenly where opposite edges meet, this can add high-frequency components.
-        </p>
-        <p style="margin-bottom: 1em;">
-        DCT (Discrete Cosine Transform) uses cosine functions of different frequencies to describe how brightness changes within an image block. In blocks where brightness changes slowly, most of the energy is usually in a few low-frequency coefficients. Baseline JPEG applies the DCT to each 8*8 block, then quantizes and encodes the resulting coefficients to reduce the amount of data.
-        <p>
-        DWT (Discrete Wavelet Transform) splits an image into a rough version (LL) and details in three directions (LH, HL, and HH). By splitting the LL part again, we can see local details at different scales. In JPEG 2000, processing the whole image as a single tile avoids the seams that can appear when multiple tiles are compressed separately at low bit rates.
         
         <h2>自製概念圖(Self-created Concept Map)</h2>
         <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start;">
@@ -55,17 +47,27 @@
         </div>
         <p>Both images have the same width, so the horizontal spatial frequency in Figure 4-2 is four times that in Figure 4-1.</p>
         
-        <h2>比較或結構化摘要</h2>
+        <h2>比較或結構化摘要(Comparison or Structured Summary)</h2>
         <table>
           <tr>
-            <th>比較項目</th>
-            <th>方法 A</th>
-            <th>方法 B</th>
+            <th>Transform</th>
+            <th>What it shows</th>
+            <th>Practical use</th>
           </tr>
           <tr>
-            <td>待填</td>
-            <td>待填</td>
-            <td>待填</td>
+            <td>DFT(Discrete Fourier Transform)</td>
+            <td>The spatial frequencies in the image, along with the magnitude and phase of each component.</td>
+            <td>Finds the frequencies of unwanted repeating stripes so a notch filter can reduce them.</td>
+          </tr>
+          <tr>
+            <td>DCT(Discrete Cosine Transform)</td>
+            <td>Brightness changes in each block are described by cosine coefficients. In smooth blocks, most of the energy is usually in a few low-frequency coefficients.</td>
+            <td>DWT(Discrete Wavelet Transform)</td>
+          </tr>
+          <tr>
+            <td>DWT(Discrete Wavelet Transform)</td>
+            <td>A rough version of the image and details at different positions and scales.</td>
+            <td>JPEG 2000 uses wavelets to break down and encode images.</td>
           </tr>
         </table>
         <p>表格資料來源：待填。</p>
