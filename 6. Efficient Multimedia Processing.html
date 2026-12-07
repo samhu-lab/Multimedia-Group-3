@@ -126,15 +126,50 @@
         </ol>
       </section>
       <section>
-        <h2>延伸閱讀：至少五項附註資源</h2>
-        <p>每項須附完整標題、作者／組織、類型、年份（如有）、有效 DOI／網址、支持概念和閱讀理由。至少一項須為權威技術資料。</p>
-        <ol>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-        </ol>
+      <h2>延伸閱讀(Further Reading)</h2>
+      
+      <ol>
+        <li>
+          <strong>An Algorithm for the Machine Calculation of Complex Fourier Series</strong><br>
+          James W. Cooley and John W. Tukey｜Research paper (1965)｜
+          <a href="https://doi.org/10.1090/S0025-5718-1965-0178586-1">DOI</a>｜
+          <a href="https://web.stanford.edu/class/cme324/classics/cooley-tukey.pdf">Full paper</a><br>
+          The first page compares direct DFT calculation with the FFT method.
+          It helped me see where the FFT saves calculations.
+        </li>
+      
+        <li>
+          <strong>Geometric Image Transformations</strong><br>
+          OpenCV｜OpenCV 4.x API documentation｜
+          <a href="https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html">OpenCV documentation</a><br>
+          The <code>resize()</code> section shows how to set the output size.
+          It also explains which interpolation method to use when shrinking an image.
+        </li>
+      
+        <li>
+          <strong>CUDA C++ Best Practices Guide</strong><br>
+          NVIDIA｜Technical guide｜
+          <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#data-transfer-between-host-and-device">Section 10.1</a><br>
+          Section 10.1 helped me understand why we can leave an image on the GPU
+          after resizing it if the next step also runs on the GPU.
+        </li>
+      
+        <li>
+          <strong>Image Analysis</strong><br>
+          Android Developers｜CameraX developer guide (updated 2026)｜
+          <a href="https://developer.android.com/media/camera/camerax/analyze">CameraX documentation</a><br>
+          The operating modes table shows what happens when camera frames arrive
+          faster than the app can analyze them. It explains why some frames get skipped.
+        </li>
+      
+        <li>
+          <strong>Fisheye Distortion Correction</strong><br>
+          NVIDIA｜VPI 4.0 sample application｜
+          <a href="https://docs.nvidia.com/vpi/4.0/sample_fisheye.html">VPI sample</a><br>
+          This example shows how a warp map is used to correct fisheye photos.
+          In the Results section, you can compare the photos and see how the curved lines change.
+        </li>
+      </ol>
       </section>
       <section>
         <h2>與其他章節的關係</h2>
