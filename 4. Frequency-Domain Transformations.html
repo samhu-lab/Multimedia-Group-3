@@ -163,8 +163,20 @@
             <li><a href="1.%20Digital%20Multimedia%20Representation.html">Chapter 1</a>：Sampling and quantization give us a grid of pixel values. These pixel values are the input to the 2D DFT in this chapter.</li>
             <li><a href="6.%20Efficient%20Multimedia%20Processing.html">Chapter 6</a>：A 1024*1024 image has four times as many pixels as a 512*512 image, so there is more data to process. Using the FFT to compute the DFT is one example of how choosing an efficient algorithm can help.</li>
           </ul>
-        <h2>學習反思</h2>
-        <p>待填：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p>
+        <h2>學習反思(Learning Reflection)</h2>
+          <p>
+            At first, I thought a higher spatial frequency might mean that an image
+            could show more colors. When I compared my two grayscale stripe patterns,
+            I saw that the difference was how many times the brightness pattern repeated
+            across the same width. The black text example also helped me understand
+            a limit of filtering. Reducing high frequencies can make some noise spots
+            less visible, and it can also make the text blurry because letter edges
+            contain high frequencies too. Annex F of the JPEG standard shows that
+            baseline JPEG uses the DCT on 8 × 8 blocks before quantization and encoding.
+            Seeing these as separate steps helped me understand where the DCT fits
+            into image compression.
+            <a href="https://www.w3.org/Graphics/JPEG/itu-t81.pdf#page=91">JPEG T.81 – Annex F</a>
+        </p>
         <h2>AI and Source Use</h2>
         <p>待填：使用的 AI 工具與用途；若未使用也請註明，並說明如何查證資料。</p>
       </section>
