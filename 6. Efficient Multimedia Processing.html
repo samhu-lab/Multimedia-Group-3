@@ -50,7 +50,8 @@
               <strong>Figure 6-1. Image Processing Pipeline</strong>
           
               <p>
-                The image processing pipeline begins with capturing or decoding an image. Then, we can resize the image or convert its format as needed, and finally process it using the CPU or GPU. If the image data needs to be transferred to the GPU, this transfer time also needs to be included in the total time from input to output.
+                The two paths share the same preprocessing and output stages.
+                The GPU path can also include data transfers.
               </p>
           
               <p style="margin-bottom: 0; font-size: 0.9em;">
