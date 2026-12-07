@@ -98,17 +98,16 @@
           <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#data-transfer-between-host-and-device">NVIDIA CUDA – Section 10.1</a>、
           <a href="https://developer.android.com/media/camera/camerax/analyze">Android CameraX – Image Analysis</a>
         </p>
+        
         <h2>實際應用(Practical Applications)</h2>
         <ol>
           <li>
             <strong>Live text translation with Android CameraX</strong>
             <p>
-              A live translation app can analyze camera frames while showing a preview.
-              If analysis falls behind, CameraX’s STRATEGY_KEEP_ONLY_LATEST
-              lets newer frames replace older ones waiting for analysis. This keeps the
-              preview responsive while the analyzer catches up to a more recent frame.
-              This option suits tasks such as translating text held in view, where
-              analyzing every frame is less important than getting a recent result.
+              When we point a phone at a sign, a translation app analyzes camera
+              frames while showing a preview. If analysis falls behind, CameraX’s
+              STRATEGY_KEEP_ONLY_LATEST keeps only the newest frame
+              waiting for analysis. This helps keep the preview smooth.
               <a href="https://developer.android.com/media/camera/camerax/analyze">[4]</a>
             </p>
           </li>
@@ -116,11 +115,11 @@
           <li>
             <strong>Fisheye lens correction with NVIDIA VPI</strong>
             <p>
-              A fisheye lens makes straight lines near the image edges look curved.
-              NVIDIA’s VPI sample uses checkerboard photos to calibrate the lens and
-              build a warp map. The map tells the program where to sample the original
-              image for each output pixel. The sample sets up the remapping once and
-              reuses it for multiple images from the same camera and lens.
+              In a fisheye photo, straight lines near the edges can look curved.
+              NVIDIA’s example uses checkerboard photos to calibrate the lens and
+              create a warp map. The map shows where to sample the original photo
+              for each pixel in the corrected image. It can be reused for photos
+              taken with the same camera and lens settings.
               <a href="https://docs.nvidia.com/vpi/4.0/sample_fisheye.html">[5]</a>
             </p>
           </li>
