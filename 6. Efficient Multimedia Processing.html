@@ -190,8 +190,25 @@
             to calculate the same DFT coefficients with fewer operations.
           </li>
         </ul>
-        <h2>學習反思</h2>
-        <p>待填：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p>
+        <h2>學習反思(Learning Reflection)</h2>
+        <p>
+          At first, I thought using a GPU would make image processing faster.
+          After reading the documentation, I realized that resizing, format conversion,
+          and data transfers also take time.
+        </p>
+        
+        <p>
+          <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#data-transfer-between-host-and-device">Section 10.1 of the NVIDIA CUDA guide</a>
+          recommends reducing transfers between the CPU and GPU. If resizing and filtering
+          both run on the GPU, the resized image can stay there and go straight to the next
+          step. This avoids an extra round trip.
+        </p>
+        
+        <p>
+          To compare two methods, I would time the whole process from input to output and
+          also check the result. If resizing makes small text too hard to read, I would
+          choose a different resolution.
+        </p>
         <h2>AI and Source Use</h2>
         <p>待填：使用的 AI 工具與用途；若未使用也請註明，並說明如何查證資料。</p>
       </section>
