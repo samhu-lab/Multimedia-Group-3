@@ -20,12 +20,32 @@
     </header>
     <main>
       <section>
-        <h2>章節主題與負責人</h2>
-        <p>章節名稱：Efficient Multimedia Processing｜姓名：待填｜學號：待填</p>
-        <h2>核心概念</h2>
-        <p>待填：用自己的話說明技術原理、重要概念及適用情境。</p>
-        <h2>自製概念圖</h2>
-        <p>待填：插入自製圖與圖說，註明使用的素材來源。例：&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</p>
+        <h2>章節主題與負責人(Chapter Topics and Leads)</h2>
+        <p>章節名稱(Chapter title)：Efficient Multimedia Processing｜姓名：黃睿竑(Ruei Hong Huang)｜學號：1130309</p>
+        <h2>核心概念(Core Concepts)</h2>
+        <p style="margin-bottom: 1em;">
+        An image processing pipeline starts with a camera frame or a decoded image. The pipeline may resize the image, convert its format, and apply a filter or a geometric correction. The result can then be displayed, saved, or passed to another program. Each step takes time, so a faster filter helps most when filtering is a major part of the total delay
+        </p>
+        <p style="margin-bottom: 1em;">
+        Algorithm choice changes how much work a step requires. In Chapter 4, the DFT reveals the frequencies of repeating stripes. An FFT calculates the same DFT coefficients more efficiently. Resolution changes how much data enters the later steps. A 512*512 image has one quarter as many pixels as a 1024*1024 image. A smaller image may be enough for a preview, while a task that needs to read small text may require more detail.
+        </p>
+        <p>
+        Memory access also affects processing time. Each step reads pixels and may write a new image. A GPU can process many pixels in parallel, but moving images between the CPU and a discrete GPU adds time. When several steps run on the GPU, keeping their intermediate images there can reduce transfers. The full time from input to output gives a better comparison than timing the main operation alone.
+        </p>
+        
+        <h2>自製概念圖(Self-created Concept Map)</h2>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start;">
+        <figure style="flex: 1 1 280px; margin: 0; text-align: center;">
+        <img src="多媒體1.png" alt="Grayscale stripes with two brightness cycles" style="width: 100%; height: auto; display: block;">
+        <figcaption style="margin-top: 8px; font-size: 0.9em;">Figure 4-1. Grayscale stripes with 2 brightness cycles across the image width, showing a lower horizontal spatial frequency.</figcaption>
+        </figure>
+
+        <figure style="flex: 1 1 280px; margin: 0; text-align: center;">
+        <img src="多媒體2.png" alt="Grayscale stripes with eight brightness cycles" style="width: 100%; height: auto; display: block;">
+        <figcaption style="margin-top: 8px; font-size: 0.9em;">Figure 4-2. Grayscale stripes with 8 brightness cycles across the image width, showing a higher horizontal spatial frequency.</figcaption>
+        </figure>
+        </div>
+        
         <h2>比較或結構化摘要</h2>
         <table>
           <tr>
