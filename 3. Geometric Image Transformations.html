@@ -1,4 +1,160 @@
 <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Chapter 3 | Geometric Image Transformations | Multimedia Learning Station</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
+      <h1>Chapter 3 | Geometric Image Transformations</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="requirements.html">Requirements</a>
+        <a href="github-guide.html">GitHub Guide</a>
+        <a href="resources.html">Resource Library</a>
+        <a href="contributions.html">Contributions</a>
+      </nav>
+    </header>
+    <main>
+      <section>
+        <h2>Chapter Topic &amp; Author</h2>
+        <p>Chapter: Chapter 3 | Geometric Image Transformations | Name: Yu-Hsien Hu | Student ID: 1130347</p>
+
+        <h2>Core Concepts</h2>
+        <p>
+          Unlike point processes that modify the <em>range</em> (intensity or color values) of an image, geometric image transformations modify the spatial <em>domain</em> of an image, expressed as <code>g(x) = f(h(x))</code>, mapping original coordinates <code>(x, y)</code> to a new coordinate system <code>(u, v)</code> (Szeliski; Rhody, 2005).
+        </p>
+        <p>
+          Based on degrees of freedom (D.O.F.) and preserved geometric properties, 2D parametric transformations form a hierarchy: <strong>Translation</strong> (2 D.O.F., preserves orientation), <strong>Rigid / Euclidean</strong> (3 D.O.F., rotation and translation, preserves lengths), <strong>Similarity</strong> (4 D.O.F., scaling, rotation, and translation, preserves angles), <strong>Affine</strong> (6 D.O.F., a composition of rotations, translations, scalings, and shears that preserves collinearity, distance ratios, straight lines, and parallelism), and <strong>Projective / Perspective</strong> (8 D.O.F., handles relative tilt between the image plane and object plane, preserving straight lines though parallel lines need not remain parallel) (Szeliski; Rhody, 2005).
+        </p>
+        <p>
+          For coordinate mapping and resampling, <strong>Forward Warping</strong> copies each source pixel directly to its destination location <code>x' = h(x)</code>. However, discretization and rounding cause aliasing, overlaps, and cracks or holes—especially during magnification—so forward mapping is typically used only to determine the output image dimensions (Szeliski; Zitová &amp; Flusser, 2003; Wang et al., 2025). Instead, <strong>Inverse (Backward) Warping</strong> iterates over every pixel on the regular destination grid, computes the corresponding source location via the inverse transform, and resamples the source image using interpolation (such as bilinear or bicubic interpolation), preventing holes and overlaps (Szeliski; Zitová &amp; Flusser, 2003; Wang et al., 2025).
+        </p>
+
+        <h2>Self-Made Conceptual Diagram</h2>
+        <!-- Upload your self-made diagram to the images/ folder in your repository -->
+        <img src="images/section3-diagram.png" alt="Diagram of 2D geometric transformation hierarchy and forward vs. inverse warping">
+        <p>
+          Caption: Hierarchy of 2D geometric transformations (translation, Euclidean, similarity, affine, projective) and the inverse warping resampling workflow. Reference sources: Richard Szeliski, <em>Computer Vision: Algorithms and Applications</em>, Ch. 3 (Fig. 3.49–3.51); Harvey Rhody (2005), <em>Lecture 2: Geometric Image Transformations</em>.
+        </p>
+
+        <h2>Comparison Summary</h2>
+        <table>
+          <tr>
+            <th>Comparison Criterion</th>
+            <th>Method A: Affine Transform</th>
+            <th>Method B: Perspective (Projective) Transform</th>
+          </tr>
+          <tr>
+            <td>Transformation Matrix</td>
+            <td>2×3 matrix (extended with <code>[7]</code> to a 3×3 homogeneous matrix)</td>
+            <td>3×3 homography / projective matrix</td>
+          </tr>
+          <tr>
+            <td>Degrees of Freedom (# D.O.F.)</td>
+            <td>6 D.O.F.</td>
+            <td>8 D.O.F.</td>
+          </tr>
+          <tr>
+            <td>Required Control Points</td>
+            <td>At least 3 non-collinear corresponding point pairs</td>
+            <td>At least 4 corresponding point pairs (no 3 collinear)</td>
+          </tr>
+          <tr>
+            <td>Preserved Properties</td>
+            <td>Preserves collinearity, distance ratios, straight lines, and parallelism</td>
+            <td>Preserves straight lines, but parallel lines do not necessarily stay parallel</td>
+          </tr>
+          <tr>
+            <td>Assumptions &amp; Use Cases</td>
+            <td>Flat scene with camera distance large relative to the scanned area and no local distortion</td>
+            <td>Flat scene where the camera optical axis is tilted relative to the object plane</td>
+          </tr>
+          <tr>
+            <td>OpenCV Implementation</td>
+            <td><code>cv2.getAffineTransform</code> and <code>cv2.warpAffine</code></td>
+            <td><code>cv2.getPerspectiveTransform</code> and <code>cv2.warpPerspective</code></td>
+          </tr>
+        </table>
+        <p>
+          Table Sources: Richard Szeliski, Table 3.5; Barbara Zitová &amp; Jan Flusser (2003), Sec. 5.1; Harvey Rhody (2005), Lecture 2; OpenCV-Python Tutorials (2016).
+        </p>
+
+        <h2>Real-World Applications</h2>
+        <ol>
+          <li>
+            <strong>Image Registration Across Viewpoints, Time, and Sensors</strong>: Geometrically aligning two or more images of the same scene through four core steps—feature detection, feature matching, transform model estimation, and image resampling/transformation. Widely applied in remote sensing (environmental monitoring, image mosaicing, super-resolution), medical imaging (combining CT and NMR data, tumor monitoring), and cartography (map updating). Supporting sources: Barbara Zitová &amp; Jan Flusser (2003), <em>Image registration methods: a survey</em> (DOI: 10.1016/S0262-8856(03)00137-9); Harvey Rhody (2005), <em>Lecture 2: Geometric Image Transformations</em>.
+          </li>
+          <li>
+            <strong>Planar Perspective Distortion Correction &amp; Document Rectification</strong>: In monocular vision precision measurement, integrating a homography-based perspective transformation with a nonlinear distortion model into a single bicubic interpolation step corrects both distortions simultaneously, achieving root mean square errors (RMSE) of 0.016 mm (radius), 0.052 mm (length), 0.16° (angle), and 0.68 mm² (area) (Wang et al., 2025). In document imaging, learning patch-based distortion flows, stitching in the gradient domain, and correcting uneven illumination significantly improve readability and OCR accuracy (Li et al., 2019). Supporting sources: Chen Wang et al. (2025), <em>Sensors</em> (DOI: 10.3390/s25061891); Xiaoyu Li et al. (2019), <em>arXiv</em> (DOI: 10.48550/arXiv.1909.09470).
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Further Reading: Curated Resources</h2>
+        <ol>
+          <li>
+            <strong>Computer Vision: Algorithms and Applications (Ch. 3: Image Processing, Sec. 3.5)</strong> | Richard Szeliski (Springer) | Textbook Chapter, 2010 | DOI: <a href="https://doi.org/10.1007/978-1-84882-935-0">10.1007/978-1-84882-935-0</a> (<a href="http://mesh.brown.edu/engn1610/szeliski/03-ImageProcessing.pdf">PDF</a>) | Supported Concept: 2D transformation hierarchy, forward vs. inverse warping, and anti-aliased resampling | Reason to Read: Systematically compares degrees of freedom and preserved properties across 2D transforms and clearly explains why inverse warping avoids cracks and holes.
+          </li>
+          <li>
+            <strong>Image registration methods: a survey</strong> | Barbara Zitová &amp; Jan Flusser (<em>Image and Vision Computing</em>, Vol. 21) | Journal Survey Paper, 2003 | DOI: <a href="https://doi.org/10.1016/S0262-8856(03)00137-9">10.1016/S0262-8856(03)00137-9</a> (<a href="https://library.utia.cas.cz/prace/20030125.pdf">PDF</a>) | Supported Concept: Four-step image registration pipeline, global mapping models, and backward resampling | Reason to Read: A classic survey that explains how geometric transformations serve as the core alignment step in remote sensing, medical imaging, and cartography.
+          </li>
+          <li>
+            <strong>A Perspective Distortion Correction Method for Planar Imaging Based on Homography Mapping</strong> | Chen Wang, Kai Cui, Jianhui Li, Qingpo Xu, Jiangping Mei (<em>Sensors</em>, 25(6):1891) | Open-Access Journal Article, 2025 | DOI: <a href="https://doi.org/10.3390/s25061891">10.3390/s25061891</a> (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11945749/">PMC</a>) | Supported Concept: Homography-based perspective correction, forward size determination, and single-pass bicubic inverse mapping | Reason to Read: Demonstrates how combining perspective and nonlinear distortion correction into one interpolation step improves industrial measurement accuracy.
+          </li>
+          <li>
+            <strong>Document Rectification and Illumination Correction using a Patch-based CNN</strong> | Xiaoyu Li, Bo Zhang, Jing Liao, Pedro V. Sander (arXiv / ACM TOG) | Research Paper, 2019 | DOI: <a href="https://doi.org/10.48550/arXiv.1909.09470">10.48550/arXiv.1909.09470</a> (<a href="https://arxiv.org/abs/1909.09470">arXiv</a>) | Supported Concept: Geometric document rectification and OCR readability improvement | Reason to Read: Illustrates a practical real-world workflow where patch-level geometric unwarping and illumination correction restore warped document snapshots.
+          </li>
+          <li>
+            <strong>Geometric Transformations of Images — OpenCV-Python Tutorials</strong> | OpenCV Documentation (eastWillow) | Official Technical Tutorial, 2016 | URL: <a href="https://opencv24-python-tutorials.readthedocs.io/en/latest/py_tutorials/py_imgproc/py_geometric_transformations/py_geometric_transformations.html">OpenCV-Python Tutorials</a> | Supported Concept: <code>cv2.warpAffine</code> and <code>cv2.warpPerspective</code> matrix dimensions and control point requirements | Reason to Read: Provides concise Python code examples contrasting 3-point affine (2×3 matrix) and 4-point perspective (3×3 matrix) implementations.
+          </li>
+          <li>
+            <strong>Lecture 2: Geometric Image Transformations</strong> | Harvey Rhody (Rochester Institute of Technology) | University Lecture Notes, 2005 | URL: <a href="https://www.cis.rit.edu/class/simg782/lectures/lecture_02/lec782_05_02.pdf">RIT Lecture PDF</a> | Supported Concept: Homogeneous coordinate matrix composition, inverse projection, and projective transform equations | Reason to Read: Walks through step-by-step matrix derivations for translation, scaling, rotation around the image center, and solving projective coefficients from 4+ matching points.
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Connections to Other Chapters</h2>
+        <ul>
+          <li>
+            <a href="section-2.html">Chapter 2 | Image Resizing and Interpolation</a>: When inverse warping maps destination pixels back to the source image, the resulting coordinates almost always fall on non-integer positions. Chapter 2's interpolation techniques—such as bilinear or bicubic interpolation—are required to compute accurate resampled pixel intensities without introducing holes or severe artifacts (Zitová &amp; Flusser, 2003; Szeliski).
+          </li>
+          <li>
+            <a href="section-6.html">Chapter 6 | Efficient Multimedia Processing</a>: Applying general non-separable 2D anti-aliasing filters during affine or perspective warping is computationally expensive. Practical systems rely on efficiency strategies covered in Chapter 6, such as decomposing transforms into multi-pass 1-D resampling and shearing operations, using MIP-mapping approximations, or applying coarse-to-fine image pyramids (Szeliski; Zitová &amp; Flusser, 2003).
+          </li>
+        </ul>
+
+        <h2>Learning Reflection</h2>
+        <p>
+          Reviewing these sources showed me that geometric image transformation is not merely about multiplying coordinates by a 2×3 or 3×3 matrix—the mapping direction and resampling strategy are equally critical. A common misconception is that forward warping directly produces a clean output, whereas Szeliski and Zitová &amp; Flusser (2003) both emphasize that discretization and rounding in forward mapping create cracks, holes, and aliasing, making inverse mapping with interpolation essential. Zitová &amp; Flusser (2003) also note a key limitation: higher-order polynomial models can cause unwanted warping in regions far from control points. Furthermore, Wang et al. (2025) verified that integrating perspective and nonlinear distortion models into a single bicubic interpolation step reduces area measurement RMSE by 32% compared to manual two-stage perspective transformation.
+        </p>
+
+        <h2>AI and Source Use</h2>
+        <p>
+          Gemini Notebook was used to assist with organizing, comparing, and translating technical summaries from academic papers, textbook chapters, lecture notes, and official documentation into this HTML structure. All technical definitions, degrees of freedom, experimental metrics, and reference DOIs/URLs were verified directly against the original primary sources, and no AI output was treated as an authoritative source.
+        </p>
+      </section>
+    </main>
+    <footer>Multimedia Learning Station · Group 3: Multimedia Transformation and Processing</footer>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+<!doctype html>
 <html lang="zh-Hant">
   <head>
     <meta charset="utf-8">
