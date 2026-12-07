@@ -105,48 +105,52 @@
         <h2>延伸閱讀(Further Reading)</h2>
         <ol>
           <li>
-            <strong>Discrete Fourier Transform (numpy.fft)</strong><br>
-            NumPy Developers · Technical documentation.<br>
-            Explains how to read the magnitude and phase of DFT coefficients.
-            The section on the two-dimensional DFT helps connect frequency components
-            to brightness changes along the two directions of an image.
-            <a href="https://numpy.org/doc/stable/reference/routines.fft.html">Read the NumPy documentation</a>
+            <strong>Discrete Fourier Transform (numpy.fft)</strong> ｜
+            NumPy Developers ｜
+            Technical documentation ｜
+            <a href="https://numpy.org/doc/stable/reference/routines.fft.html">NumPy documentation</a> ｜
+            Explains the magnitude and phase of DFT coefficients. ｜
+            The two-dimensional DFT section shows how frequency components describe
+            brightness changes along the two directions of an image.
           </li>
         
           <li>
-            <strong>Periodic Noise Removing Filter</strong><br>
-            Karpushin Vladislav · OpenCV 4.9.0 tutorial (2023).<br>
-            Shows how a notch filter reduces repeating noise in the frequency domain.
-            Comparing the original image, its spectrum, and the filtered image makes
-            it easier to see which frequencies are linked to the unwanted stripes.
-            <a href="https://docs.opencv.org/4.9.0/d2/d0b/tutorial_periodic_noise_removing_filter.html">Read the OpenCV tutorial</a>
+            <strong>Periodic Noise Removing Filter</strong> ｜
+            Karpushin Vladislav ｜
+            OpenCV 4.9.0 tutorial (2023) ｜
+            <a href="https://docs.opencv.org/4.9.0/d2/d0b/tutorial_periodic_noise_removing_filter.html">OpenCV tutorial</a> ｜
+            Shows how a notch filter can reduce repeating noise in the frequency domain. ｜
+            The original image, its spectrum, and the filtered image let you compare
+            the results before and after filtering.
           </li>
         
           <li>
-            <strong>Information Technology – Digital Compression and Coding of Continuous-Tone Still Images – Requirements and Guidelines</strong><br>
-            CCITT (now ITU-T) · T.81 technical standard (1992).<br>
-            Annex F explains how baseline JPEG applies the DCT to 8 × 8 blocks,
-            then quantizes and encodes the coefficients. Read this section to see
-            where the DCT fits in the JPEG compression process.
-            <a href="https://www.w3.org/Graphics/JPEG/itu-t81.pdf#page=91">Read Annex F of the JPEG standard</a>
+            <strong>Information Technology – Digital Compression and Coding of Continuous-Tone Still Images – Requirements and Guidelines</strong> ｜
+            CCITT (now ITU-T) ｜
+            T.81 technical standard (1992) ｜
+            <a href="https://www.w3.org/Graphics/JPEG/itu-t81.pdf#page=91">T.81 PDF, Annex F</a> ｜
+            Describes the 8 × 8 DCT, quantization, and encoding steps in baseline JPEG. ｜
+            Annex F makes it clear where the DCT fits in the JPEG compression process.
           </li>
         
           <li>
-            <strong>2D Forward and Inverse Discrete Wavelet Transform</strong><br>
-            PyWavelets Developers · Technical documentation.<br>
-            Explains how a two-dimensional DWT produces an approximate image and
-            three sets of details. The examples show how repeating the process on
-            the approximation gives details at different scales.
-            <a href="https://pywavelets.readthedocs.io/en/latest/ref/2d-dwt-and-idwt.html">Read the PyWavelets documentation</a>
+            <strong>2D Forward and Inverse Discrete Wavelet Transform</strong> ｜
+            PyWavelets Developers ｜
+            Technical documentation ｜
+            <a href="https://pywavelets.readthedocs.io/en/latest/ref/2d-dwt-and-idwt.html">PyWavelets documentation</a> ｜
+            Explains how a 2D DWT produces an approximation and three sets of details. ｜
+            The examples show how further splitting the approximation gives details
+            at different scales.
           </li>
         
           <li>
-            <strong>Digital Cinema System Specification, Version 1.4.5</strong><br>
-            Digital Cinema Initiatives, LLC · Industry specification (2024).<br>
-            Section 4 specifies JPEG 2000 for digital cinema image compression and
-            requires decoders to support the 9/7 inverse wavelet transform. This
-            section gives a real example of where wavelet transforms are used.
-            <a href="https://documents.dcimovies.com/DCSS/release/1.4.5/Digital-Cinema-System-Specification-1.4.5.pdf#page=29">Read Section 4 of the DCI specification</a>
+            <strong>Digital Cinema System Specification, Version 1.4.5</strong> ｜
+            Digital Cinema Initiatives, LLC ｜
+            Industry specification (2024) ｜
+            <a href="https://documents.dcimovies.com/DCSS/release/1.4.5/Digital-Cinema-System-Specification-1.4.5.pdf#page=29">DCI specification, Section 4</a> ｜
+            Specifies JPEG 2000 for digital cinema and requires support for the
+            9/7 inverse wavelet transform in decoders. ｜
+            Section 4 shows how wavelet transforms are used in a real digital cinema system.
           </li>
         </ol>
       </section>
