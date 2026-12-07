@@ -34,17 +34,36 @@
         </p>
         
         <h2>自製概念圖(Self-created Concept Map)</h2>
-        <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start;">
-        <figure style="flex: 1 1 280px; margin: 0; text-align: center;">
-        <img src="多媒體1.png" alt="Grayscale stripes with two brightness cycles" style="width: 100%; height: auto; display: block;">
-        <figcaption style="margin-top: 8px; font-size: 0.9em;">Figure 4-1. Grayscale stripes with 2 brightness cycles across the image width, showing a lower horizontal spatial frequency.</figcaption>
-        </figure>
-
-        <figure style="flex: 1 1 280px; margin: 0; text-align: center;">
-        <img src="多媒體2.png" alt="Grayscale stripes with eight brightness cycles" style="width: 100%; height: auto; display: block;">
-        <figcaption style="margin-top: 8px; font-size: 0.9em;">Figure 4-2. Grayscale stripes with 8 brightness cycles across the image width, showing a higher horizontal spatial frequency.</figcaption>
-        </figure>
-        </div>
+          <figure style="display: flex; flex-wrap: wrap; align-items: center;
+                         gap: 20px; margin: 16px 0;">
+          
+            <div style="flex: 1 1 340px; min-width: 0; position: relative;
+                        aspect-ratio: 4 / 3; overflow: hidden;">
+              <img src="多媒體5.webp"
+                   alt="Image processing pipeline from capture or decoding through CPU or GPU processing to output."
+                   style="position: absolute; top: 50%; left: 50%;
+                          width: 260%; max-width: none; height: auto;
+                          transform: translate(-50%, -50%);">
+            </div>
+          
+            <figcaption style="flex: 1 1 230px; min-width: 0; text-align: left;">
+              <strong>Figure 6-1. Image Processing Pipeline</strong>
+          
+              <p>
+                The pipeline starts by capturing or decoding an image. The image can
+                then be resized or converted before it is processed on the CPU or GPU.
+                If the GPU needs the image data to be transferred, that transfer adds
+                to the time from input to output.
+              </p>
+          
+              <p style="margin-bottom: 0; font-size: 0.9em;">
+                The diagram is based on concepts from
+                <a href="https://developer.android.com/media/camera/camerax/analyze">Android CameraX</a>
+                and the
+                <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#data-transfer-between-host-and-device">NVIDIA CUDA C++ Best Practices Guide</a>.
+              </p>
+            </figcaption>
+          </figure>
         
         <h2>比較或結構化摘要</h2>
         <table>
