@@ -45,6 +45,12 @@
                     <a href="https://doi.org/10.1090/S0025-5718-1965-0178586-1">DOI</a> ｜
                     <a href="https://web.stanford.edu/class/cme324/classics/cooley-tukey.pdf">論文全文</a>
                 </li>
+                <li>
+                    <strong>Information Technology – Digital Compression and Coding of Continuous-Tone Still Images – JPEG File Interchange Format (JFIF)</strong> ｜
+                    ITU-T｜T.871 技術標準，2011 年｜第 5 章｜
+                    說明 JFIF 如何使用 YCbCr 表示彩色影像。可對照文件中的轉換公式，了解 RGB 如何轉成明暗分量 Y′ 和色差分量 Cb、Cr。
+                    <a href="https://www.itu.int/rec/T-REC-T.871-201105-I/en">ITU-T T.871 標準</a>
+                </li>
             </ul>
     
             <h2>教學與技術文件</h2>
@@ -60,6 +66,33 @@
                     PyWavelets Developers｜
                     dwt2 與 wavedec2 說明二維小波轉換的近似成分、方向細節及多尺度分解。
                     <a href="https://pywavelets.readthedocs.io/en/latest/ref/2d-dwt-and-idwt.html">PyWavelets 文件</a>
+                </li>
+                <li>
+                    <strong>rgb2gray – Convert RGB Image or Colormap to Grayscale</strong> ｜
+                    MathWorks｜MATLAB 技術文件｜第 5 章｜
+                    Algorithms 一節列出 RGB 轉灰階的加權公式，可用來解釋為什麼純紅與純綠轉成灰階後，明暗程度會不同。
+                    <a href="https://www.mathworks.com/help/matlab/ref/rgb2gray.html">MathWorks 灰階轉換文件</a>
+                </li>
+                
+                <li>
+                    <strong>rgb2hsv – Convert RGB Colors to HSV</strong> ｜
+                    MathWorks｜MATLAB 技術文件｜第 5 章｜
+                    說明如何將 RGB 轉成色相、飽和度與明度，可搭配本章的咖波圖片理解 HSV 遮罩的篩選條件。
+                    <a href="https://www.mathworks.com/help/matlab/ref/rgb2hsv.html">MathWorks HSV 轉換文件</a>
+                </li>
+                
+                <li>
+                    <strong>Recommended 8-Bit YUV Formats for Video Rendering</strong> ｜
+                    Microsoft｜視訊格式技術文件｜第 5 章｜
+                    4:2:0 Formats 一節說明色差在水平與垂直方向都減半，是 Figure 5-1 比較 4:4:4 與 4:2:0 取樣格數的依據。
+                    <a href="https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering">Microsoft Learn 色度取樣說明</a>
+                </li>
+                
+                <li>
+                    <strong>JpegPresets Module</strong> ｜
+                    Pillow｜Python 影像處理技術文件｜第 5 章｜
+                    列出儲存 JPEG 時可選用的 4:4:4、4:2:2 與 4:2:0 設定，可將 Figure 5-1 的取樣圖與實際編碼選項對照。
+                    <a href="https://pillow.readthedocs.io/en/stable/reference/JpegPresets.html">Pillow JPEG 取樣設定</a>
                 </li>
                 <li>
                     <strong>Geometric Image Transformations</strong> ｜
@@ -88,6 +121,13 @@
                     Karpushin Vladislav｜OpenCV 4.9.0 教學（2023 年）｜
                     Result 一節展示原圖、頻譜和陷波濾波後的影像，可比較條紋干擾在處理前後的差異。
                     <a href="https://docs.opencv.org/4.9.0/d2/d0b/tutorial_periodic_noise_removing_filter.html">OpenCV 週期性雜訊去除案例</a>
+                </li>
+                <li>
+                    <strong>Changing Colorspaces</strong> ｜
+                    OpenCV｜OpenCV 4.13.0 Python 教學｜第 5 章｜
+                    Object Tracking 一節示範如何將影片畫面轉成 HSV，建立遮罩並擷取藍色物體。
+                    可與 Figure 5-2 的咖波範例對照，觀察遮罩中的白色區域如何對應到最後保留的像素。
+                    <a href="https://docs.opencv.org/4.13.0/df/d9d/tutorial_py_colorspaces.html">OpenCV 藍色物體擷取案例</a>
                 </li>
                 <li>
                     <strong>Fisheye Distortion Correction</strong> ｜
