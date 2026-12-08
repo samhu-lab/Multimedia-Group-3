@@ -19,56 +19,83 @@
             <a href="github-guide.html">GitHub 教學</a>
         </nav>
     </header>
+    <!-- 用這整段取代 resources.html 原本的 <main> 到 </main> -->
     <main>
         <section>
-            <p>依論文、標準、教學及工具分類整理全組引用資料；相同連結可合併。每位學生的個人頁面仍須有各自的五項資源附註。</p>
+            <p>依論文、標準、教學及工具分類整理全組引用資料。相同連結可合併。每位學生的個人頁面仍須有各自的五項資源附註。</p>
+    
             <h2>論文與標準</h2>
-            <p>待填：完整標題、作者、年份、DOI／網址與相關章節。
-                  <ul>
-                    <li>
-                      <strong>Information Technology – Digital Compression and Coding of Continuous-Tone Still Images – Requirements and Guidelines</strong> ｜
-                      CCITT（現 ITU-T）｜1992 年｜
-                      附錄 F 說明基準 JPEG 的 8*8 DCT、量化及編碼流程。
-                      <a href="https://www.w3.org/Graphics/JPEG/itu-t81.pdf#page=91">JPEG T.81 附錄 F</a>
-                    </li>
-                    <li>
-                      <strong>Digital Cinema System Specification, Version 1.4.5</strong> ｜
-                      Digital Cinema Initiatives, LLC｜2024 年｜
-                      第 4.2 節說明數位電影使用 JPEG 2000，第 4.3.2 節列出反小波轉換的解碼要求。
-                      <a href="https://documents.dcimovies.com/DCSS/release/1.4.5/Digital-Cinema-System-Specification-1.4.5.pdf#page=29">DCI 規範第 4 節</a>
-                    </li>
-                  </ul>
-            </p>
-            
+            <ul>
+                <li>
+                    <strong>Information Technology – Digital Compression and Coding of Continuous-Tone Still Images – Requirements and Guidelines</strong> ｜
+                    CCITT（現 ITU-T）｜1992 年｜
+                    附錄 F 說明基準 JPEG 的 8*8 DCT、量化及編碼流程。
+                    <a href="https://www.w3.org/Graphics/JPEG/itu-t81.pdf#page=91">JPEG T.81 附錄 F</a>
+                </li>
+                <li>
+                    <strong>Digital Cinema System Specification, Version 1.4.5</strong> ｜
+                    Digital Cinema Initiatives, LLC｜2024 年｜
+                    第 4.2 節說明數位電影使用 JPEG 2000，第 4.3.2 節列出反小波轉換的解碼要求。
+                    <a href="https://documents.dcimovies.com/DCSS/release/1.4.5/Digital-Cinema-System-Specification-1.4.5.pdf#page=29">DCI 規範第 4 節</a>
+                </li>
+                <li>
+                    <strong>An Algorithm for the Machine Calculation of Complex Fourier Series</strong> ｜
+                    James W. Cooley、John W. Tukey｜研究論文，1965 年｜第 6 章｜
+                    第一頁比較直接計算 DFT 和使用 FFT 的運算量，可以看出 FFT 怎麼減少計算。
+                    <a href="https://doi.org/10.1090/S0025-5718-1965-0178586-1">DOI</a> ｜
+                    <a href="https://web.stanford.edu/class/cme324/classics/cooley-tukey.pdf">論文全文</a>
+                </li>
+            </ul>
+    
             <h2>教學與技術文件</h2>
-            <p>待填。
-                <ul>
-                    <li>
-                      <strong>Discrete Fourier Transform (numpy.fft)</strong> ｜
-                      NumPy Developers｜
-                      Background information 與 Higher dimensions 說明 DFT 係數的幅度、相位及二維轉換。
-                      <a href="https://numpy.org/doc/stable/reference/routines.fft.html">NumPy 文件</a>
-                    </li>
-                    <li>
-                      <strong>2D Forward and Inverse Discrete Wavelet Transform</strong> ｜
-                      PyWavelets Developers｜
-                      dwt2 與 wavedec2 說明二維小波轉換的近似成分、方向細節及多尺度分解。
-                      <a href="https://pywavelets.readthedocs.io/en/latest/ref/2d-dwt-and-idwt.html">PyWavelets 文件</a>
-                    </li>
-                  </ul>
-            </p>
-            
+            <ul>
+                <li>
+                    <strong>Discrete Fourier Transform (numpy.fft)</strong> ｜
+                    NumPy Developers｜
+                    Background information 與 Higher dimensions 說明 DFT 係數的幅度、相位及二維轉換。
+                    <a href="https://numpy.org/doc/stable/reference/routines.fft.html">NumPy 文件</a>
+                </li>
+                <li>
+                    <strong>2D Forward and Inverse Discrete Wavelet Transform</strong> ｜
+                    PyWavelets Developers｜
+                    dwt2 與 wavedec2 說明二維小波轉換的近似成分、方向細節及多尺度分解。
+                    <a href="https://pywavelets.readthedocs.io/en/latest/ref/2d-dwt-and-idwt.html">PyWavelets 文件</a>
+                </li>
+                <li>
+                    <strong>Geometric Image Transformations</strong> ｜
+                    OpenCV｜OpenCV 4.x API 文件｜第 6 章｜
+                    <code>resize()</code> 說明怎麼設定輸出大小，以及縮小影像時可以選擇哪種插值方法。
+                    <a href="https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html">OpenCV 文件</a>
+                </li>
+                <li>
+                    <strong>CUDA C++ Best Practices Guide</strong> ｜
+                    NVIDIA｜技術指南｜第 6 章｜
+                    第 10.1 節說明，當後續步驟也在 GPU 上執行時，把中間結果留在 GPU 可以減少資料傳輸。
+                    <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#data-transfer-between-host-and-device">CUDA 指南第 10.1 節</a>
+                </li>
+                <li>
+                    <strong>Image Analysis</strong> ｜
+                    Android Developers｜CameraX 開發指南，2026 年更新｜第 6 章｜
+                    Operating modes 說明當 App 的分析速度跟不上相機時，CameraX 怎麼保留最新一張等待分析的影格。
+                    <a href="https://developer.android.com/media/camera/camerax/analyze">CameraX 文件</a>
+                </li>
+            </ul>
+    
             <h2>工具與案例</h2>
-            <p>待填。
-                  <ul>
-                    <li>
-                      <strong>Periodic Noise Removing Filter</strong> ｜
-                      Karpushin Vladislav｜OpenCV 4.9.0 教學（2023 年）｜
-                      Result 一節展示原圖、頻譜和陷波濾波後的影像，可比較條紋干擾在處理前後的差異。
-                      <a href="https://docs.opencv.org/4.9.0/d2/d0b/tutorial_periodic_noise_removing_filter.html">OpenCV 週期性雜訊去除案例</a>
-                    </li>
-                  </ul>
-            </p>
+            <ul>
+                <li>
+                    <strong>Periodic Noise Removing Filter</strong> ｜
+                    Karpushin Vladislav｜OpenCV 4.9.0 教學（2023 年）｜
+                    Result 一節展示原圖、頻譜和陷波濾波後的影像，可比較條紋干擾在處理前後的差異。
+                    <a href="https://docs.opencv.org/4.9.0/d2/d0b/tutorial_periodic_noise_removing_filter.html">OpenCV 週期性雜訊去除案例</a>
+                </li>
+                <li>
+                    <strong>Fisheye Distortion Correction</strong> ｜
+                    NVIDIA｜VPI 4.0 範例程式｜第 6 章｜
+                    範例用座標對照表校正魚眼變形。在 Results 一節可以比較校正前後的照片，看看邊緣原本彎曲的線條怎麼改變。
+                    <a href="https://docs.nvidia.com/vpi/4.0/sample_fisheye.html">NVIDIA VPI 魚眼校正案例</a>
+                </li>
+            </ul>
         </section>
     </main>
     <footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer>
