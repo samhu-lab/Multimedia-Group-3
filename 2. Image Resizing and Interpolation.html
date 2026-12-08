@@ -27,7 +27,7 @@
 
         <h2>A worked example using four grayscale values</h2>
         <figure>
-          <img src="image/chapter2-interpolation.png" alt="The grayscale values are 0 at top left, 100 at top right, 100 at bottom left, and 200 at bottom right. At point P, one-quarter of the way right and down from the top left, nearest neighbor gives 0 and bilinear interpolation gives 50." style="max-width:100%;height:auto">
+          <img src="image/chapter2/chapter2-interpolation.png" alt="The grayscale values are 0 at top left, 100 at top right, 100 at bottom left, and 200 at bottom right. At point P, one-quarter of the way right and down from the top left, nearest neighbor gives 0 and bilinear interpolation gives 50." style="max-width:100%;height:auto">
           <figcaption>Figure 1. At the same sample point, nearest neighbor gives 0 and bilinear interpolation gives 50. ChatGPT drew the diagram using Microsoft Paint. See the <a href="#ref-pillow">Pillow filter guide [2]</a> for the underlying methods.</figcaption>
         </figure>
         <p>Starting from the upper-left sample, move one-quarter of the distance right and one-quarter down to point P. Nearest neighbor chooses the upper-left value of 0. For bilinear interpolation, the horizontal estimates are 25 on the top row and 125 on the bottom row. Moving one-quarter of the way from 25 to 125 gives 50.</p>
