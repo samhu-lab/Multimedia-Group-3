@@ -76,3 +76,28 @@ footer {
 .notice {
     border-left: 4px solid #e6a23c
 }
+.chapter-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.chapter-pagination a {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.chapter-pagination a:hover,
+.chapter-pagination a:focus-visible {
+    text-decoration: underline;
+}
+
+.chapter-pagination .next {
+    margin-left: auto;
+}
