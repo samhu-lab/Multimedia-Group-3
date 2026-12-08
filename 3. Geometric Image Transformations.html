@@ -33,8 +33,7 @@
           For coordinate mapping and resampling, <strong>Forward Warping</strong> copies each source pixel directly to its destination location <code>x' = h(x)</code>. However, discretization and rounding cause aliasing, overlaps, and cracks or holes—especially during magnification—so forward mapping is typically used only to determine the output image dimensions (Szeliski; Zitová &amp; Flusser, 2003; Wang et al., 2025). Instead, <strong>Inverse (Backward) Warping</strong> iterates over every pixel on the regular destination grid, computes the corresponding source location via the inverse transform, and resamples the source image using interpolation (such as bilinear or bicubic interpolation), preventing holes and overlaps (Szeliski; Zitová &amp; Flusser, 2003; Wang et al., 2025).
         </p>
 
-        <h2>Self-Made Conceptual Diagram</h2>
-        <!-- Upload your self-made diagram to the images/ folder in your repository -->
+        <h2>自製概念圖Self-Made Conceptual Diagram</h2>
         <img src="image/chapter_3/section3-diagram.png" alt="Diagram of 2D geometric transformation hierarchy and forward vs. inverse warping" 
             style="width: 85%; max-width: 850px; height: auto; display: block; margin: 16px auto;">
         <p>
