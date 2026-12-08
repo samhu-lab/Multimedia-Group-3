@@ -1,75 +1,96 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>第 2 章｜章節名稱待填｜多媒體學習站</title>
+    <title>Chapter 2 | Image Resizing and Interpolation | Multimedia Learning Station</title>
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <header>
       <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
-      <h1>第 2 章｜章節名稱待填</h1>
-      <nav>
+      <h1>Chapter 2 | Image Resizing and Interpolation</h1>
+      <nav aria-label="Site navigation">
         <a href="index.html">Home</a>
         <a href="resources.html">Resource Library</a>
         <a href="contributions.html">Contribution</a>
-        <a href="requirements.html">作業要求</a>
-        <a href="github-guide.html">GitHub 教學</a>
+        <a href="requirements.html">Assignment Requirements</a>
+        <a href="github-guide.html">GitHub Guide</a>
       </nav>
     </header>
     <main>
-      <section class="notice">這是填寫提示，請以自己的內容取代，並刪除未使用的提示。每頁需各自完成所有要求。</section>
       <section>
-        <h2>章節主題與負責人</h2>
-        <p>章節名稱：待填｜姓名：待填｜學號：待填</p>
-        <h2>核心概念</h2>
-        <p>待填：用自己的話說明技術原理、重要概念及適用情境。</p>
-        <h2>自製概念圖</h2>
-        <p>待填：插入自製圖與圖說，註明使用的素材來源。例：&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</p>
-        <h2>比較或結構化摘要</h2>
+        <h2>How are new pixel values calculated?</h2>
+        <p>Langen Chiu | Student ID 1130340</p>
+        <p>Enlarging a 2×2 image to 4×4 changes the output from 4 pixels to 16. For each output pixel, the resizing algorithm maps its position back to the input image and uses nearby samples to estimate its value. This estimation is called interpolation. <a href="1.%20Digital%20Multimedia%20Representation.html">Chapter 1: Digital Multimedia Representation</a> shows how sampling creates the original pixel grid.</p>
+        <p><strong>Upsampling</strong> increases the number of samples. Nearest neighbor takes one input value, while bilinear, bicubic, and Lanczos use different weights to combine nearby values. <strong>Downsampling</strong> uses fewer samples. Fine stripes can then appear as wider patterns that were absent from the original image. This artifact is called aliasing. Filtering out some fine detail before downsampling can reduce it. <a href="#ref-pillow">[2]</a> <a href="#ref-skimage">[3]</a></p>
+
+        <h2>A worked example using four grayscale values</h2>
+        <figure>
+          <img src="image/chapter2-interpolation.png" alt="The grayscale values are 0 at top left, 100 at top right, 100 at bottom left, and 200 at bottom right. At point P, one-quarter of the way right and down from the top left, nearest neighbor gives 0 and bilinear interpolation gives 50." style="max-width:100%;height:auto">
+          <figcaption>Figure 1. At the same sample point, nearest neighbor gives 0 and bilinear interpolation gives 50. ChatGPT drew the diagram using Microsoft Paint. See the <a href="#ref-pillow">Pillow filter guide [2]</a> for the underlying methods.</figcaption>
+        </figure>
+        <p>Starting from the upper-left sample, move one-quarter of the distance right and one-quarter down to point P. Nearest neighbor chooses the upper-left value of 0. For bilinear interpolation, the horizontal estimates are 25 on the top row and 125 on the bottom row. Moving one-quarter of the way from 25 to 125 gives 50.</p>
+
+        <h2>Choosing among four methods</h2>
         <table>
-          <tr>
-            <th>比較項目</th>
-            <th>方法 A</th>
-            <th>方法 B</th>
-          </tr>
-          <tr>
-            <td>待填</td>
-            <td>待填</td>
-            <td>待填</td>
-          </tr>
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">How it estimates a pixel</th>
+              <th scope="col">Uses and trade-offs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Nearest neighbor</th>
+              <td>Copies the closest input pixel.</td>
+              <td>Preserves hard edges in pixel art. Enlarged photos can show stair-step edges.</td>
+            </tr>
+            <tr>
+              <th scope="row">Bilinear</th>
+              <td>Blends the four surrounding pixels according to position in the basic formulation.</td>
+              <td>Produces smoother edges with modest computation. Fine detail can soften.</td>
+            </tr>
+            <tr>
+              <th scope="row">Bicubic</th>
+              <td>Uses cubic functions to weight nearby pixels.</td>
+              <td>Useful for enlarging photos. It typically requires more computation than bilinear.</td>
+            </tr>
+            <tr>
+              <th scope="row">Lanczos</th>
+              <td>Weights nearby pixels with a windowed sinc filter.</td>
+              <td>Useful for detail-sensitive photo resizing. It typically costs more to compute.</td>
+            </tr>
+          </tbody>
         </table>
-        <p>表格資料來源：待填。</p>
-        <h2>實際應用</h2>
+        <p>Sources for the table include Keys’s paper and the Pillow handbook. Actual speed depends on the implementation, image size, and scaling ratio. See <a href="6.%20Efficient%20Multimedia%20Processing.html">Chapter 6: Efficient Multimedia Processing</a> for how resolution and processing cost affect a real-time pipeline. <a href="#ref-keys">[1]</a> <a href="#ref-pillow">[2]</a></p>
+
+        <h2>Two real-world applications</h2>
         <ol>
-          <li>案例一：待填；來源與支持的主張：待填。</li>
-          <li>案例二：待填；來源與支持的主張：待填。</li>
+          <li><strong>Pixel-art games in Godot.</strong> Nearest-neighbor filtering keeps the blocky edges of an enlarged sprite. Godot’s linear filter blends four nearby pixels and produces smoother transitions. <a href="#ref-godot">[4]</a></li>
+          <li><strong>Website thumbnails in WordPress.</strong> When an image is uploaded, WordPress can generate several smaller sizes, such as thumbnails for a post list. It stores these sizes in the image metadata so the site can use a suitable version. <a href="#ref-wordpress">[5]</a></li>
         </ol>
       </section>
+
       <section>
-        <h2>延伸閱讀：至少五項附註資源</h2>
-        <p>每項須附完整標題、作者／組織、類型、年份（如有）、有效 DOI／網址、支持概念和閱讀理由。至少一項須為權威技術資料。</p>
+        <h2>Annotated resources</h2>
         <ol>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
+          <li id="ref-keys"><cite>Cubic Convolution Interpolation for Digital Image Processing</cite>, Robert G. Keys, IEEE journal article, 1981. This primary paper introduces cubic convolution interpolation. Start with the abstract and introduction to see how the one-dimensional method extends to two-dimensional images. <a href="https://doi.org/10.1109/TASSP.1981.1163711">DOI 10.1109/TASSP.1981.1163711</a> · <a href="https://ncorr.com/download/publications/keysbicubic.pdf">Full-text PDF</a></li>
+          <li id="ref-pillow"><cite>Concepts — Filters</cite>, Pillow project, official handbook. The filter descriptions and comparison table explain how each method computes pixel values and summarize the quality and performance trade-offs reported for Pillow. <a href="https://pillow.readthedocs.io/en/stable/handbook/concepts.html#filters">Pillow handbook</a></li>
+          <li id="ref-skimage"><cite>skimage.transform.resize</cite>, scikit-image project, official API reference. Read the <code>anti_aliasing</code> parameter to see how Gaussian smoothing is used before an image is downsampled. <a href="https://scikit-image.org/docs/stable/api/skimage.transform.html#skimage.transform.resize">scikit-image documentation</a></li>
+          <li id="ref-godot"><cite>CanvasItem — TextureFilter</cite>, Godot Engine, official technical reference. The entries for <code>TEXTURE_FILTER_NEAREST</code> and <code>TEXTURE_FILTER_LINEAR</code> connect single-pixel sampling and four-pixel blending to visible differences in a game. <a href="https://docs.godotengine.org/en/stable/classes/class_canvasitem.html#enum-canvasitem-texturefilter">Godot documentation</a></li>
+          <li id="ref-wordpress"><cite>wp_create_image_subsizes()</cite>, WordPress, official developer reference. The function was introduced in WordPress 5.3 in 2019. Its description and source code show how one uploaded image becomes several stored sizes. <a href="https://developer.wordpress.org/reference/functions/wp_create_image_subsizes/">WordPress developer reference</a></li>
         </ol>
       </section>
+
       <section>
-        <h2>與其他章節的關係</h2>
-        <ul>
-          <li><a href="section-2.html">第 2 章</a>：待填兩者之間的具體概念關係。</li>
-          <li><a href="section-3.html">第 3 章</a>：待填兩者之間的具體概念關係。</li>
-        </ul>
-        <h2>學習反思</h2>
-        <p>待填：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p>
+        <h2>Learning reflection</h2>
+        <p>The four-pixel example helped me understand how two methods can produce different values at the same position. Nearest neighbor copies the closest pixel and gives 0. Bilinear interpolation uses all four surrounding values and gives 50. The difference matters in practice. The hard edges produced by nearest neighbor can suit pixel art, but can also make diagonals look stepped in an enlarged photo. The <a href="#ref-skimage">scikit-image documentation</a> confirms that Gaussian filtering before downsampling can reduce aliasing. When I choose a resizing method, I will first check whether the image is being enlarged or reduced and which details are important for its intended use.</p>
         <h2>AI and Source Use</h2>
-        <p>待填：使用的 AI 工具與用途；若未使用也請註明，並說明如何查證資料。</p>
+        <p>I used ChatGPT to understand interpolation, organize references, and draft and translate the page and learning reflection. ChatGPT also drew and translated the diagram in Microsoft Paint. The technical explanations cite the original paper and official documentation listed above.</p>
       </section>
     </main>
-    <footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer>
+    <footer>Group 3 | Multimedia Transformation and Processing</footer>
   </body>
 </html>
