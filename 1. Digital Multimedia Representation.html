@@ -1,75 +1,132 @@
 <!doctype html>
 <html lang="zh-Hant">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>第 1 章｜章節名稱待填｜多媒體學習站</title>
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
-    <header>
-      <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
-      <h1>第 1 章｜章節名稱待填</h1>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="resources.html">Resource Library</a>
-        <a href="contributions.html">Contribution</a>
-        <a href="requirements.html">作業要求</a>
-        <a href="github-guide.html">GitHub 教學</a>
-      </nav>
-    </header>
-    <main>
-      <section class="notice">這是填寫提示，請以自己的內容取代，並刪除未使用的提示。每頁需各自完成所有要求。</section>
-      <section>
-        <h2>章節主題與負責人</h2>
-        <p>章節名稱：待填｜姓名：待填｜學號：待填</p>
-        <h2>核心概念</h2>
-        <p>待填：用自己的話說明技術原理、重要概念及適用情境。</p>
-        <h2>自製概念圖</h2>
-        <p>待填：插入自製圖與圖說，註明使用的素材來源。例：&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</p>
-        <h2>比較或結構化摘要</h2>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Sampling, quantization, resolution, bit depth, and digital image and audio representation.">
+  <title>第 1 章｜Digital Multimedia Representation｜多媒體學習站</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
+    <h1>第 1 章｜Digital Multimedia Representation</h1>
+<nav>
+      <a href="index.html">Home</a>
+      <a href="resources.html">Resource Library</a>
+      <a href="contributions.html">Contribution</a>
+      <a href="requirements.html">作業要求</a>
+      <a href="github-guide.html">GitHub 教學</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2 id="chapter-title">章節主題與負責人(Chapter Topics and Leads)</h2>
+      <p>章節名稱(Chapter title)：Digital Multimedia Representation｜姓名：陳鏡元｜學號：1130345</p>
+
+      <h2 id="concepts">核心概念(Core Concepts)</h2>
+      <p>Digital multimedia represents images, sound, and video as numbers. Sampling chooses where or when to measure; quantization maps each measurement to an available value. These steps control different kinds of detail. <a href="https://www.dspguide.com/ch3/1.htm">Smith, Chapter 3: Quantization</a></p>
+
+      <h3 id="sampling">Sampling: where and when to measure</h3>
+      <p>Audio sampling rate is the number of samples per second; image sampling creates a spatial pixel grid. For an ideally band-limited baseband signal, <var>f</var><sub>s</sub> &gt; 2<var>f</var><sub>max</sub> permits reconstruction without aliasing, where <var>f</var><sub>s</sub> is the sampling rate and <var>f</var><sub>max</sub> is the highest signal frequency. Practical systems use an anti-aliasing filter before sampling to reduce frequencies outside the usable band. Insufficient sampling can make a high frequency appear lower. <a href="https://www.ni.com/en/shop/data-acquisition/measurement-fundamentals/analog-fundamentals/acquiring-an-analog-signal--bandwidth--nyquist-sampling-theorem-.html">NI: Sampling and Aliasing</a></p>
+
+      <h3 id="quantization">Quantization and bit depth: which values to store</h3>
+      <p>Quantization rounds a sample to a permitted level. A <var>b</var>-bit code provides up to 2<sup><var>b</var></sup> levels. With uniform quantization and no clipping, more bits reduce the maximum rounding error over a fixed range, but cannot repair undersampling. <a href="https://www.dspguide.com/ch3/1.htm">Smith: Quantization</a> An 8-bit grayscale pixel has 256 possible values. An 8-bit-per-channel RGB image uses 24 bits per pixel, with 256<sup>3</sup> = 16,777,216 possible code combinations. <a href="https://helpx.adobe.com/photoshop/desktop/adjust-color/color-modes/bit-depth-in-photoshop.html">Adobe: Bit depth</a></p>
+
+      <h3 id="resolution">Resolution: how many pixels represent the image</h3>
+      <p>Here, spatial resolution means the pixel grid, expressed as width × height. A 1920 × 1080 image contains 2,073,600 pixels. Print density in pixels per inch (ppi) is a separate setting: changing ppi without resampling changes print size while keeping the pixels fixed. Enlarging a grid through interpolation does not guarantee recovery of the original scene detail. <a href="https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html">Adobe: Image size and resampling</a></p>
+
+      <h3 id="representation">Digital image and signal representation</h3>
+      <p>A grayscale image can be viewed as an array <code>I[y, x]</code>; RGB stores three channel values at each position, <code>I[y, x, c]</code>. PNG distinguishes grayscale, truecolor, and indexed-color representations; its bit-depth field counts bits per sample or palette index, rather than total bits per pixel. <a href="https://www.w3.org/TR/2025/REC-png-3-20250624/#11IHDR">W3C PNG, §11.2.1</a> PCM audio stores a sequence of samples per channel, described by sample rate, channel count, and bits per sample. <a href="https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatex">Microsoft: WAVEFORMATEX</a></p>
+
+      <h2 id="illustrations">自製概念圖(Self-created Concept Diagrams)</h2>
+      <p>Select a diagram to open the full-size image.</p>
+      <h3>Sampling, Quantization and Resolution</h3>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start;">
+      <figure style="flex: 1 1 280px; margin: 0; text-align: center;">
+        <a href="M1.svg" target="_blank" rel="noopener" aria-label="Open M1 sampling and quantization diagram at full size"><img src="M1.svg" width="1200" height="560" alt="The same sine wave is sampled at 17 equally spaced times, then rounded to eight levels. Sampling discretizes time; quantization discretizes amplitude." style="width: 100%; height: auto; display: block;"></a>
+        <figcaption style="margin-top: 8px; font-size: 0.9em;"><strong>M1. Sampling and quantization.</strong> Both panels use the same sample times. The right panel rounds amplitudes to eight levels (3 bits). Original mathematical illustration; concept: <a href="https://www.dspguide.com/ch3/1.htm">Smith, Chapter 3</a>.</figcaption>
+      </figure>
+      <figure style="flex: 1 1 280px; margin: 0; text-align: center;">
+        <a href="M2.svg" target="_blank" rel="noopener" aria-label="Open M2 resolution and bit depth diagram at full size"><img src="M2.svg" width="1200" height="720" loading="lazy" alt="Top: the same synthetic scene at 16 by 16, 64 by 64, and 256 by 256 pixels. Bottom: a fixed-width grayscale ramp with 2, 16, and 256 levels." style="width: 100%; height: auto; display: block;"></a>
+        <figcaption style="margin-top: 8px; font-size: 0.9em;"><strong>M2. Resolution versus bit depth.</strong> Top: different grids, all using 8-bit grayscale. Bottom: the same 512 sample positions with different numbers of levels. Examples have equal display sizes within each row. Original synthetic images; concepts: <a href="https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html">Adobe: Resolution</a> and <a href="https://helpx.adobe.com/photoshop/desktop/adjust-color/color-modes/bit-depth-in-photoshop.html">Bit depth</a>.</figcaption>
+      </figure>
+      </div>
+      <h3>Digital Image Representation</h3>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start;">
+      <figure style="flex: 1 1 280px; margin: 0; text-align: center;">
+        <a href="M3.svg" target="_blank" rel="noopener" aria-label="Open M3 RGB array diagram at full size"><img src="M3.svg" width="1200" height="500" loading="lazy" alt="A two-by-two image contains red, green, blue, and white pixels. Red-channel rows are 255,0 and 0,255; green rows are 0,255 and 0,255; blue rows are 0,0 and 255,255." style="width: 100%; height: auto; display: block;"></a>
+        <figcaption style="margin-top: 8px; font-size: 0.9em;"><strong>M3. An image as numbers.</strong> Each pixel combines R, G, and B values. Four pixels × three channels × eight bits = 12 bytes of raw sample data. Original diagram; concept: <a href="https://www.w3.org/TR/2025/REC-png-3-20250624/#6Colour-values">W3C PNG, §6.1</a>.</figcaption>
+      </figure>
+      </div>
+
+      <h2 id="comparison">比較或結構化摘要(Comparison or Structured Summary)</h2>
         <table>
-          <tr>
-            <th>比較項目</th>
-            <th>方法 A</th>
-            <th>方法 B</th>
-          </tr>
-          <tr>
-            <td>待填</td>
-            <td>待填</td>
-            <td>待填</td>
-          </tr>
+          <thead><tr><th scope="col">Parameter</th><th scope="col">Example</th><th scope="col">What changes / limitation</th></tr></thead>
+          <tbody>
+            <tr><td>Spatial resolution</td><td>640 × 480 → 1280 × 960</td><td>Four times as many pixels; finer scene sampling when captured. Upscaling alone cannot guarantee new detail.</td></tr>
+            <tr><td>Grayscale bit depth</td><td>1 bit → 8 bits</td><td>2 → 256 levels at the same pixel count; finer tonal steps.</td></tr>
+            <tr><td>Channel count</td><td>8-bit grayscale → 8-bit-per-channel RGB</td><td>1 → 3 samples per pixel; raw sample storage triples.</td></tr>
+            <tr><td>Audio sample rate</td><td>22,050 → 44,100 samples/s</td><td>Twice the samples per second; doubles PCM data rate with other parameters fixed.</td></tr>
+          </tbody>
         </table>
-        <p>表格資料來源：待填。</p>
-        <h2>實際應用</h2>
-        <ol>
-          <li>案例一：待填；來源與支持的主張：待填。</li>
-          <li>案例二：待填；來源與支持的主張：待填。</li>
-        </ol>
-      </section>
-      <section>
-        <h2>延伸閱讀：至少五項附註資源</h2>
-        <p>每項須附完整標題、作者／組織、類型、年份（如有）、有效 DOI／網址、支持概念和閱讀理由。至少一項須為權威技術資料。</p>
-        <ol>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-          <li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li>
-        </ol>
-      </section>
-      <section>
-        <h2>與其他章節的關係</h2>
-        <ul>
-          <li><a href="section-2.html">第 2 章</a>：待填兩者之間的具體概念關係。</li>
-          <li><a href="section-3.html">第 3 章</a>：待填兩者之間的具體概念關係。</li>
-        </ul>
-        <h2>學習反思</h2>
-        <p>待填：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p>
-        <h2>AI and Source Use</h2>
-        <p>待填：使用的 AI 工具與用途；若未使用也請註明，並說明如何查證資料。</p>
-      </section>
-    </main>
-    <footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer>
-  </body>
+
+      <p>Table sources: <a href="https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html">Adobe: Image size</a>, <a href="https://helpx.adobe.com/photoshop/desktop/adjust-color/color-modes/bit-depth-in-photoshop.html">Adobe: Bit depth</a>, and <a href="https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatex">Microsoft: WAVEFORMATEX</a>. Ratios are calculated from the listed parameters.</p>
+
+      <h2 id="applications">實際應用(Practical Applications)</h2>
+      <ol>
+        <li><strong>Estimating image storage before export</strong>
+          <p>For tightly packed RGB without alpha, raw sample bytes = width × height × channels × bits per channel ÷ 8. A 1920 × 1080, 8-bit-per-channel image needs 6,220,800 bytes (about 6.22 MB). Its PNG file size differs because PNG adds filtering, compression, and file structures. The standard supports this distinction between samples and encoded data. <a href="https://www.w3.org/TR/2025/REC-png-3-20250624/#4Concepts">W3C PNG, §4</a></p>
+        </li>
+        <li><strong>Estimating a PCM recording's data rate</strong>
+          <p>At 44,100 samples/s, 16 bits per sample, and two channels, each frame occupies four bytes. The raw rate is 176,400 bytes/s, or 1,411,200 bits/s. One minute requires 10,584,000 bytes, excluding headers. Microsoft's format fields define these parameters and frame alignment; this calculation applies to uncompressed PCM. <a href="https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatex">Microsoft: WAVEFORMATEX</a></p>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 id="reading">延伸閱讀(Further Reading)</h2>
+      <ol>
+        <li><strong>The Scientist and Engineer's Guide to Digital Signal Processing, Chapter 3: ADC and DAC — Quantization</strong>｜Steven W. Smith｜Textbook, 1997｜<a href="https://www.dspguide.com/ch3/1.htm">Chapter section</a> ｜
+          sampling, quantization, and rounding error. ｜
+          waveform examples separate time spacing from amplitude precision.
+        </li>
+        <li><strong>Acquiring an Analog Signal: Bandwidth, Nyquist Sampling Theorem, and Aliasing</strong>｜NI｜Technical tutorial, updated 2026｜<a href="https://www.ni.com/en/shop/data-acquisition/measurement-fundamentals/analog-fundamentals/acquiring-an-analog-signal--bandwidth--nyquist-sampling-theorem-.html">NI tutorial</a> ｜
+          sampling condition and anti-alias filtering. ｜
+          it connects sampling theory to measurement hardware.
+        </li>
+        <li><strong>Image size, resolution, and resampling</strong>｜Adobe｜Technical guide, updated 2026｜<a href="https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html">Adobe guide</a> ｜
+          pixel dimensions, ppi, and resampling. ｜
+          changing print density does not automatically add pixels.
+        </li>
+        <li><strong>Bit depth in Photoshop</strong>｜Adobe｜Technical guide, updated 2026｜<a href="https://helpx.adobe.com/photoshop/desktop/adjust-color/color-modes/bit-depth-in-photoshop.html">Adobe guide</a> ｜
+          grayscale levels and RGB channel depth. ｜
+          it distinguishes bits per channel from bits per pixel.
+        </li>
+        <li><strong>Portable Network Graphics (PNG) Specification (Third Edition)</strong>｜W3C PNG Working Group｜W3C Recommendation, 2025｜<a href="https://www.w3.org/TR/2025/REC-png-3-20250624/">PNG standard</a> ｜
+          color types and the IHDR bit-depth field. ｜
+          this authoritative standard defines representation in an actual image format.
+        </li>
+        <li><strong>WAVEFORMATEX structure (mmreg.h)</strong>｜Microsoft｜API technical reference｜<a href="https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatex">Microsoft Learn</a> ｜
+          PCM sample rate, channels, sample size, and frame alignment. ｜
+          these fields explain raw audio data-rate calculations.
+        </li>
+      </ol>
+      <p>Online resources checked: 2026-12-08. Update years are included where displayed.</p>
+    </section>
+
+    <section>
+      <h2 id="connections">與其他章節的關係(Connections to Other Chapters)</h2>
+      <ul>
+        <li><strong>Chapter 2 — Image Resizing and Interpolation:</strong> a new grid requires estimating pixel values. <a href="#sampling">Sampling</a> explains why downsampling needs anti-aliasing and why enlargement cannot guarantee recovery of detail.</li>
+        <li><strong>Chapter 5 — Color-Space Transformations:</strong> <a href="#representation">RGB arrays</a> provide the input for color conversion. Channel meanings may change while image dimensions stay the same.</li>
+      </ul>
+      <h2>學習反思(Learning Reflection)</h2>
+      <p>Studying digital representation makes the difference between spatial detail and value precision clearer to me. More pixels describe more sample positions, while more bits provide more possible values at each position. Comparing M2's rows shows that tonal steps and pixelated edges have different causes. One limitation is that increasing either parameter after capture cannot guarantee recovery of information already lost. The PNG specification verifies a useful distinction: its bit-depth field counts bits per sample or palette index, rather than total bits per pixel. I can therefore explain why an RGB image with eight bits per channel needs twenty-four bits per pixel before compression. <a href="https://www.w3.org/TR/2025/REC-png-3-20250624/#11IHDR">W3C PNG, §11.2.1</a></p>
+      <h2>AI and Source Use</h2>
+      <p>ChatGPT (Codex) assisted with drafting, HTML layout, and original SVG diagrams generated from mathematical examples. No external photographs were used. Claims were checked against the linked sources; storage figures were calculated from the stated assumptions. The reflection is an AI-assisted draft for the page author to review.</p>
+    </section>
+  </main>
+  <footer>Group 3 | Multimedia Transformation and Processing</footer>
+</body>
 </html>
