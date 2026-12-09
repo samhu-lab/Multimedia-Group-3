@@ -30,21 +30,6 @@
         <p>
           In a common JPEG workflow, an RGB image is converted to YCbCr. The Y′ component represents luma, while Cb and Cr carry color-difference information. Once these components are separate, the encoder can keep one luma sample for every pixel and store fewer Cb and Cr samples. Reducing the number of Cb and Cr samples is called chroma subsampling.
         </p>
-        <h2>自製概念圖(Self-created Concept Map)</h2>
-        <figure>
-            <img src="image/chapter_5/figure-5-1-capoo-ycbcr.png"
-                 alt="The Capoo image and its Y′, Cb, and Cr channels before and after
-                      4:2:0 subsampling. Y′ stays at 280 × 280, while Cb and Cr
-                      each change from 280 × 280 to 140 × 140."
-                 style="display: block; width: 100%; max-width: 1200px; height: auto;">
-        
-            <figcaption>
-                <strong>Figure 5-1. RGB-to-YCbCr Conversion and 4:2:0 Chroma Subsampling.</strong>
-                        Y′ keeps its original resolution, while Cb and Cr each have half
-                        the original width and height.
-            </figcaption>
-        </figure>
-
         <p>
           Diagram created in MATLAB by Yi Cheng Liao. Sampling patterns are based on
           <a href="https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering">Microsoft Learn</a>.
@@ -104,7 +89,7 @@
                    style="display: block; width: 100%; max-width: 960px; height: auto;">
             
               <figcaption>
-                  <strong>Figure 5-2. Selecting blue pixels using HSV.</strong>
+                  <strong>Figure 5-1. Selecting blue pixels using HSV.</strong>
                   The left panel shows the original Capoo image. In the middle panel,
                   the blue body appears white because its pixels fall within the selected
                   color range. The white belly appears black because its pixels fall outside
@@ -113,15 +98,34 @@
               </figure>
           </li>
           <li>
-            <strong>Choosing Chroma Subsampling When Saving a JPEG</strong>
-            <p>
-              Figure 5-1 shows what the 4:2:0 setting means for a 280 × 280 image.
-              The luma channel stays at 280 × 280, while each color-difference channel
-              is reduced to 140 × 140. Each color-difference channel therefore stores
-              one quarter as many samples as before. The reconstructed color image
-              still has 280 × 280 pixels.
-              <a href="https://pillow.readthedocs.io/en/stable/reference/JpegPresets.html">[5] Pillow – JPEG Presets</a>
-            </p>
+              <strong>Choosing Chroma Subsampling When Saving a JPEG</strong>
+          
+              <p>
+                  When saving a JPEG, Pillow lets us choose a chroma subsampling setting.
+                  The MATLAB example below shows what 4:2:0 does to the Capoo image.
+                  The luma channel (Y′) stays at 280 × 280, while Cb and Cr each
+                  shrink to 140 × 140. The reconstructed image is still 280 × 280.
+                  <a href="https://pillow.readthedocs.io/en/stable/reference/JpegPresets.html">Pillow – JPEG Presets</a>
+              </p>
+          
+              <figure>
+                  <img src="image/chapter_5/figure-5-1-capoo-ycbcr.png"
+                       alt="Capoo in RGB and YCbCr before and after 4:2:0 subsampling.
+                            Only the Cb and Cr channels decrease in resolution."
+                       style="display: block; width: 100%; max-width: 1200px; height: auto;">
+          
+                  <figcaption>
+                      <strong>Figure 5-2. RGB-to-YCbCr Conversion and 4:2:0 Chroma Subsampling.</strong>
+                  </figcaption>
+              </figure>
+          
+              <p>
+                  Image processing by Yi Cheng Liao using MATLAB.
+                  Technical references:
+                  <a href="https://www.itu.int/rec/T-REC-T.871-201105-I/en">ITU-T T.871</a>
+                  and
+                  <a href="https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering">Microsoft Learn</a>.
+              </p>
           </li>
         </ol>
         <h2>延伸閱讀 (Further Reading)</h2>
