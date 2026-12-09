@@ -22,27 +22,29 @@
         <p>章節名稱(Chapter title)：Color-Space Transformations｜姓名：廖翊程(Yi Cheng Liao)｜學號：1130328</p>
         <h2>核心概念(Core Concepts)</h2>
         <p>
-          In an RGB image,each pixel has three values: red, green, and blue. When the photo is converted to grayscale, these three values are combined into one intensity value. We can still see the shape of the pen, but  the grayscale image alone cannot tell us that the pen was blue.
+          n an RGB image, each pixel has red, green, and blue values. When the Capoo image is converted to grayscale, we can still recognize the character’s shape, but the grayscale values alone cannot tell us that its body was blue.
         </p>
         <p>
-          HSV describes a color using hue, saturation, and value. Hue tells us whether a color is red, green, or blue, for example. Saturation describes how vivid the color is, and value describesits brightness. To find a blue object in an image, we can select pixels within a blue hue range and use saturation and value to narrow the selection. 
+          HSV describes a color using hue, saturation, and value. Hue tells us whether a color is red, green, or blue, for example. Saturation describes how vivid the color is, and value describes its brightness. To find a blue object in an image, we can select pixels within a blue hue range and use saturation and value to narrow the selection. 
         </p>
         <p>
           In a common JPEG workflow, an RGB image is converted to YCbCr. The Y′ component represents luma, while Cb and Cr carry color-difference information. Once these components are separate, the encoder can keep one luma sample for every pixel and store fewer Cb and Cr samples. Reducing the number of Cb and Cr samples is called chroma subsampling.
         </p>
         <h2>自製概念圖(Self-created Concept Map)</h2>
         <figure>
-          <img src="image/chapter_5/chroma-subsampling.png"
-            alt="In a 2 × 2 pixel block, the Y′, Cb, and Cr sample counts
-            are 4, 4, and 4 for 4:4:4, and 4, 1, and 1 for 4:2:0."
-            style="display: block; width: 100%; max-width: 800px; height: auto;">
-          <figcaption>
-            <strong>Figure 5-1. Chroma subsampling in a 2 × 2 pixel block.</strong>
-            Each panel shows the same four-pixel area. In 4:4:4, each pixel has
-            its own Y′, Cb, and Cr samples. In 4:2:0, each pixel still has its 
-            own Y′ sample, but the whole block has only one Cb sample and one Cr sample.
-          </figcaption>
+            <img src="image/chapter_5/figure-5-1-capoo-ycbcr.png"
+                 alt="The Capoo image and its Y′, Cb, and Cr channels before and after
+                      4:2:0 subsampling. Y′ stays at 280 × 280, while Cb and Cr
+                      each change from 280 × 280 to 140 × 140."
+                 style="display: block; width: 100%; max-width: 1200px; height: auto;">
+        
+            <figcaption>
+                <strong>Figure 5-1. RGB-to-YCbCr Conversion and 4:2:0 Chroma Subsampling.</strong>
+                        Y′ keeps its original resolution, while Cb and Cr each have half
+                        the original width and height.
+            </figcaption>
         </figure>
+
         <p>
           Diagram created in MATLAB by Yi Cheng Liao. Sampling patterns are based on
           <a href="https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering">Microsoft Learn</a>.
@@ -113,13 +115,11 @@
           <li>
             <strong>Choosing Chroma Subsampling When Saving a JPEG</strong>
             <p>
-              When saving a color photo as a JPEG with Pillow, we can use the
-              subsampling setting to choose how much color detail to keep.
-              Compare the two rows in Figure 5-1. For the same four pixels,
-              4:4:4 stores four Y′, four Cb, and four Cr samples. With 4:2:0,
-              the encoder keeps all four Y′ samples but stores only one Cb and
-              one Cr sample. This reduces the amount of color data while keeping
-              the same number of pixels in the image.
+              Figure 5-1 shows what the 4:2:0 setting means for a 280 × 280 image.
+              The luma channel stays at 280 × 280, while each color-difference channel
+              is reduced to 140 × 140. Each color-difference channel therefore stores
+              one quarter as many samples as before. The reconstructed color image
+              still has 280 × 280 pixels.
               <a href="https://pillow.readthedocs.io/en/stable/reference/JpegPresets.html">[5] Pillow – JPEG Presets</a>
             </p>
           </li>
@@ -196,17 +196,17 @@
         </ul>
         <h2>學習反思 (Learning Reflection)</h2>
         <p>
-          Drawing Figure 5-1 in MATLAB helped me understand what the numbers
-          in 4:2:0 mean. I drew the same four-pixel area in both rows. When
-          I compared them, I could see that both rows had four luma samples,
-          but the second row had only one Cb sample and one Cr sample.
-          A common misunderstanding is that converting RGB to YCbCr
-          automatically reduces the number of samples. The conversion changes
-          how color is represented. Chroma subsampling is the step that
-          reduces the number of color samples. The
+          Using the Capoo image in MATLAB helped me understand what each YCbCr
+          channel tells me about a pixel. The clearest example was the white belly.
+          It looked bright in the luma image but close to middle gray in both
+          color-difference images. This showed me how a pixel can be bright and
+          still have almost no color difference. I also learned that converting
+          RGB to YCbCr and reducing the chroma resolution are two separate steps.
+          I could see this in the channel dimensions: Y′ stayed at 280 × 280,
+          while Cb and Cr changed to 140 × 140. The
           <a href="https://pillow.readthedocs.io/en/stable/reference/JpegPresets.html">Pillow documentation</a>
-          lists 4:4:4, 4:2:2, and 4:2:0 as JPEG options. This helped me connect
-          the two rows in my diagram to settings used in real software.
+          lists 4:4:4, 4:2:2, and 4:2:0, showing that JPEG supports several
+          sampling options.
         </p>
         <h2>AI and Source Use</h2>
         <p>
