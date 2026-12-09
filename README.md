@@ -1,7 +1,4 @@
 # Multimedia-Group-3
-
-## Template from yiling
-<https://github.com/yiling930910/multimedia-learning-hub-template>
 ## Our Website
 <https://samhu-lab.github.io/Multimedia-Group-3/>
 
