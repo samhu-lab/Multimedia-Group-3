@@ -22,17 +22,13 @@
         <p>章節名稱(Chapter title)：Color-Space Transformations｜姓名：廖翊程(Yi Cheng Liao)｜學號：1130328</p>
         <h2>核心概念(Core Concepts)</h2>
         <p>
-          n an RGB image, each pixel has red, green, and blue values. When the Capoo image is converted to grayscale, we can still recognize the character’s shape, but the grayscale values alone cannot tell us that its body was blue.
+          In an RGB image, each pixel has red, green, and blue values. When the Capoo image is converted to grayscale, we can still recognize the character’s shape, but the grayscale values alone cannot tell us that its body was blue.
         </p>
         <p>
           HSV describes a color using hue, saturation, and value. Hue tells us whether a color is red, green, or blue, for example. Saturation describes how vivid the color is, and value describes its brightness. To find a blue object in an image, we can select pixels within a blue hue range and use saturation and value to narrow the selection. 
         </p>
         <p>
           In a common JPEG workflow, an RGB image is converted to YCbCr. The Y′ component represents luma, while Cb and Cr carry color-difference information. Once these components are separate, the encoder can keep one luma sample for every pixel and store fewer Cb and Cr samples. Reducing the number of Cb and Cr samples is called chroma subsampling.
-        </p>
-        <p>
-          Diagram created in MATLAB by Yi Cheng Liao. Sampling patterns are based on
-          <a href="https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering">Microsoft Learn</a>.
         </p>
         <h2>比較或結構化摘要 (Comparison of Color Representations)</h2>
         <table>
@@ -69,6 +65,12 @@
             </tr>
           </tbody>
         </table>
+        <p>
+          <strong>Table sources:</strong>
+          <a href="https://www.mathworks.com/help/matlab/ref/rgb2gray.html">MathWorks – RGB and grayscale</a>,
+          <a href="https://docs.opencv.org/4.13.0/df/d9d/tutorial_py_colorspaces.html">OpenCV – HSV color selection</a>,
+          <a href="https://www.itu.int/rec/T-REC-T.871-201105-I/en">ITU-T T.871 – YCbCr in JFIF</a>.
+        </p>
         <h2>實際應用 (Practical Applications)</h2>
         <ol>
           <li>
@@ -80,7 +82,7 @@
               a black-and-white mask: white marks the selected pixels. Applying
               this mask to the original frame keeps the blue object visible and
               turns the rest of the frame black.
-              <a href="https://docs.opencv.org/4.13.0/df/d9d/tutorial_py_colorspaces.html">[3] OpenCV – Changing Colorspaces</a>
+              <a href="https://docs.opencv.org/4.13.0/df/d9d/tutorial_py_colorspaces.html"> OpenCV – Changing Colorspaces</a>
             </p>
             <figure>
               <img src="image/chapter_5/figure-5-2-capoo-hsv.png"
@@ -219,7 +221,7 @@
           each source explains and how it relates to my topic. I also used
           ChatGPT to translate my ideas from Chinese into English,
           and get suggestions for the page layout.It also
-          teaches me how to write MATLAB code for picture.
+          taught me how to write MATLAB code for picture.
         </p>
       </section>
     </main>
