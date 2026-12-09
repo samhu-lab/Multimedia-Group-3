@@ -25,6 +25,12 @@
             <h2>論文與標準</h2>
             <ul>
                 <li>
+                    <strong>Portable Network Graphics (PNG) Specification (Third Edition)</strong> ｜
+                    W3C PNG Working Group｜W3C Recommendation, 2025｜Chapter 1｜
+                    Sections 4, 6.1, and 11.2.1 explain image representation, color values, and the IHDR bit-depth field. These sections support the RGB array diagram and image-storage example by distinguishing raw samples from encoded files and bits per sample from bits per pixel.
+                    <a href="https://www.w3.org/TR/2025/REC-png-3-20250624/">PNG specification</a>
+                </li>
+                <li>
                     <strong>Information Technology – Digital Compression and Coding of Continuous-Tone Still Images – Requirements and Guidelines</strong> ｜
                     CCITT（現 ITU-T）｜1992 年｜
                     附錄 F 說明基準 JPEG 的 8*8 DCT、量化及編碼流程。
@@ -53,6 +59,24 @@
     
             <h2>教學與技術文件</h2>
             <ul>
+                <li>
+                    <strong>The Scientist and Engineer's Guide to Digital Signal Processing: Quantization</strong> ｜
+                    Steven W. Smith｜Textbook, 1997｜Chapter 1｜
+                    Chapter 3, ADC and DAC, explains how sampling discretizes time while quantization discretizes amplitude and introduces rounding error. It supports the core concepts and the sampling-and-quantization diagram.
+                    <a href="https://www.dspguide.com/ch3/1.htm">DSP Guide, Chapter 3</a>
+                </li>
+                <li>
+                    <strong>Acquiring an Analog Signal: Bandwidth, Nyquist Sampling Theorem, and Aliasing</strong> ｜
+                    NI｜Technical tutorial, updated 2026｜Chapter 1｜
+                    The Sample Rate section explains the Nyquist sampling condition, aliasing, and anti-aliasing filters. It supports the explanation of why insufficient sampling can make a high-frequency signal appear to have a lower frequency.
+                    <a href="https://www.ni.com/en/shop/data-acquisition/measurement-fundamentals/analog-fundamentals/acquiring-an-analog-signal--bandwidth--nyquist-sampling-theorem-.html">NI sampling tutorial</a>
+                </li>
+                <li>
+                    <strong>WAVEFORMATEX Structure (mmreg.h)</strong> ｜
+                    Microsoft｜Win32 API reference, updated 2021｜Chapter 1｜
+                    The Members section defines channel count, sample rate, bits per sample, and block alignment. It supports the PCM representation, comparison table, and recording example used to calculate uncompressed audio data rates.
+                    <a href="https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatex">Microsoft Learn reference</a>
+                </li>
                 <li>
                     <strong>Discrete Fourier Transform (numpy.fft)</strong> ｜
                     NumPy Developers｜
@@ -114,6 +138,18 @@
     
             <h2>工具與案例</h2>
             <ul>
+                <li>
+                    <strong>Image Size, Resolution, and Resampling</strong> ｜
+                    Adobe｜Photoshop tool guide, updated 2026｜Chapter 1｜
+                    The resizing and resampling examples explain how Photoshop's Image Size settings relate pixel dimensions, ppi, and print size. They support the resolution section, comparison table, and diagram showing why changing ppi without resampling keeps the pixel count fixed.
+                    <a href="https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html">Photoshop image-size guide</a>
+                </li>
+                <li>
+                    <strong>Bit Depth in Photoshop</strong> ｜
+                    Adobe｜Photoshop tool guide, updated 2026｜Chapter 1｜
+                    The color-range and color-channel examples explain 256 grayscale levels and 24-bit RGB with eight bits per channel. They support the bit-depth section, comparison table, and diagram distinguishing tonal precision from spatial resolution.
+                    <a href="https://helpx.adobe.com/photoshop/desktop/adjust-color/color-modes/bit-depth-in-photoshop.html">Photoshop bit-depth guide</a>
+                </li>
                 <li>
                     <strong>Periodic Noise Removing Filter</strong> ｜
                     Karpushin Vladislav｜OpenCV 4.9.0 教學（2023 年）｜
