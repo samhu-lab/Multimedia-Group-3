@@ -28,6 +28,12 @@
                     <a href="https://www.w3.org/TR/2025/REC-png-3-20250624/">PNG specification</a>
                 </li>
                 <li>
+                    <strong>Cubic Convolution Interpolation for Digital Image Processing</strong> ｜
+                    Robert G. Keys ｜ IEEE journal article, 1981 ｜ Chapter 2 ｜
+                    The abstract and introduction explain how cubic convolution interpolation extends from one-dimensional samples to two-dimensional images. The paper supports the bicubic entry in the comparison table.
+                    <a href="https://doi.org/10.1109/TASSP.1981.1163711">DOI</a> ｜ <a href="https://ncorr.com/download/publications/keysbicubic.pdf">Full paper</a>
+                </li>
+                <li>
                     <strong>Information Technology – Digital Compression and Coding of Continuous-Tone Still Images – Requirements and Guidelines</strong> ｜
                     CCITT (now ITU-T) ｜ Technical standard, 1992 ｜ Chapter 4 ｜
                     Annex F explains how baseline JPEG applies the DCT to 8 × 8 blocks, then quantizes and encodes the coefficients.
@@ -84,6 +90,18 @@
                     Microsoft｜Win32 API reference, updated 2021｜Chapter 1｜
                     The Members section defines channel count, sample rate, bits per sample, and block alignment. It supports the PCM representation, comparison table, and recording example used to calculate uncompressed audio data rates.
                     <a href="https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatex">Microsoft Learn reference</a>
+                </li>
+                <li>
+                    <strong>Concepts: Filters</strong> ｜
+                    Pillow project ｜ Official handbook ｜ Chapter 2 ｜
+                    The filter descriptions and comparison table explain how nearest neighbor, bilinear, bicubic, and Lanczos estimate pixel values and compare in Pillow.
+                    <a href="https://pillow.readthedocs.io/en/stable/handbook/concepts.html#filters">Pillow filter guide</a>
+                </li>
+                <li>
+                    <strong>skimage.transform.resize</strong> ｜
+                    scikit-image project ｜ Official API reference ｜ Chapter 2 ｜
+                    The <code>anti_aliasing</code> parameter shows how Gaussian smoothing before downsampling can reduce aliasing. It supports the chapter’s example of fine stripes appearing as coarser patterns.
+                    <a href="https://scikit-image.org/docs/stable/api/skimage.transform.html#skimage.transform.resize">scikit-image resize documentation</a>
                 </li>
                 <li>
                     <strong>Discrete Fourier Transform (numpy.fft)</strong> ｜
@@ -174,6 +192,18 @@
                     Adobe｜Photoshop tool guide, updated 2026｜Chapter 1｜
                     The color-range and color-channel examples explain 256 grayscale levels and 24-bit RGB with eight bits per channel. They support the bit-depth section, comparison table, and diagram distinguishing tonal precision from spatial resolution.
                     <a href="https://helpx.adobe.com/photoshop/desktop/adjust-color/color-modes/bit-depth-in-photoshop.html">Photoshop bit-depth guide</a>
+                </li>
+                <li>
+                    <strong>CanvasItem: TextureFilter</strong> ｜
+                    Godot Engine ｜ Official technical reference ｜ Chapter 2 ｜
+                    The <code>TEXTURE_FILTER_NEAREST</code> and <code>TEXTURE_FILTER_LINEAR</code> entries show why an enlarged pixel-art sprite can retain hard edges with nearest-neighbor filtering or appear smoother with linear filtering.
+                    <a href="https://docs.godotengine.org/en/stable/classes/class_canvasitem.html#enum-canvasitem-texturefilter">Godot texture filtering documentation</a>
+                </li>
+                <li>
+                    <strong>wp_create_image_subsizes()</strong> ｜
+                    WordPress ｜ Official developer reference ｜ Chapter 2 ｜
+                    The description and source code show how WordPress generates several sizes from one uploaded image and records those sizes in its metadata. This supports the website thumbnail example.
+                    <a href="https://developer.wordpress.org/reference/functions/wp_create_image_subsizes/">WordPress developer reference</a>
                 </li>
                 <li>
                     <strong>Periodic Noise Removing Filter</strong> ｜
