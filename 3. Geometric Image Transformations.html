@@ -136,8 +136,12 @@
         </ul>
 
         <h2>Learning Reflection</h2>
+        <h2>Learning Reflection</h2>
         <p>
-          Reviewing these sources showed me that geometric image transformation is not merely about multiplying coordinates by a 2×3 or 3×3 matrix—the mapping direction and resampling strategy are equally critical. A common misconception is that forward warping directly produces a clean output, whereas Szeliski and Zitová &amp; Flusser (2003) both emphasize that discretization and rounding in forward mapping create cracks, holes, and aliasing, making inverse mapping with interpolation essential. Zitová &amp; Flusser (2003) also note a key limitation: higher-order polynomial models can cause unwanted warping in regions far from control points. Furthermore, Wang et al. (2025) verified that integrating perspective and nonlinear distortion models into a single bicubic interpolation step reduces area measurement RMSE by 32% compared to manual two-stage perspective transformation.
+          Working on this chapter helped me realize that geometric image transformation is fundamentally different from point processes that adjust brightness or color—instead of changing pixel intensity values (the range), it remaps the spatial domain of an image. By organizing the 2D transformation hierarchy from simple translation (2 D.O.F.) up to projective transformation (8 D.O.F.), I gained a clearer intuition for how increasing degrees of freedom trades off preserved geometric properties such as angles, parallelism, and straight lines. Most importantly, I learned that multiplying coordinates by a transformation matrix is only half the story: forward warping directly onto an output grid creates holes, overlaps, and aliasing, which is why practical systems rely on inverse warping combined with interpolation on the regular source grid.
+        </p>
+        <p>
+          As an electrical engineering student, this project showed me how closely computer vision connects to our core coursework in signal processing and linear algebra. Concepts like homogeneous coordinate matrices, matrix inversion, and using a pseudo-inverse to solve for transformation parameters from control points turn abstract linear algebra into concrete spatial alignment tools. At the same time, understanding how resampling relates to interpolation, anti-aliasing low-pass filtering, the Nyquist rate, and Fourier analysis bridges 1D signal theory with 2D image processing, giving me a stronger foundation for future engineering applications such as industrial vision measurement, medical imaging, and document rectification.
         </p>
 
         <h2>AI and Source Use</h2>
