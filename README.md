@@ -13,8 +13,9 @@ Home
     ├── 4 Frequency-Domain Transformations / 1130309 黃睿竑
     ├── 5 Color-Space Transformations / 1130328 廖翊程
     └── 6 Efficient Multimedia Processing / 1130309 黃睿竑
-├── Resource Library
-└── Contributions
+└── Site Resources & Team Record
+    ├── Resource Library
+    └── Contributions
 ```
 
 
