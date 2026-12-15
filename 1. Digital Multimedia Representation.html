@@ -116,8 +116,8 @@
     <section>
       <h2 id="connections">Connections to Other Chapters</h2>
       <ul>
-        <li><strong>Chapter 2 — Image Resizing and Interpolation:</strong> a new grid requires estimating pixel values. <a href="#sampling">Sampling</a> explains why downsampling needs anti-aliasing and why enlargement cannot guarantee recovery of detail.</li>
-        <li><strong>Chapter 5 — Color-Space Transformations:</strong> <a href="#representation">RGB arrays</a> provide the input for color conversion. Channel meanings may change while image dimensions stay the same.</li>
+        <li><a href="2.%20Image%20Resizing%20and%20Interpolation.html">Chapter 2</a>：A new grid requires estimating pixel values. <a href="#sampling">Sampling</a> explains why downsampling needs anti-aliasing and why enlargement cannot guarantee recovery of detail.</li>
+        <li><a href="5.%20Color-Space%20Transformations.html">Chapter 5</a>：<a href="#representation">RGB arrays</a> provide the input for color conversion. Channel meanings may change while image dimensions stay the same.</li>
       </ul>
       <h2>Learning Reflection</h2>
       <p>Studying digital representation makes the difference between spatial detail and value precision clearer to me. More pixels describe more sample positions, while more bits provide more possible values at each position. Comparing the rows in diagram 7 shows that tonal steps and pixelated edges have different causes. One limitation is that increasing either parameter after capture cannot guarantee recovery of information already lost. The PNG specification verifies a useful distinction: its bit-depth field counts bits per sample or palette index, rather than total bits per pixel. I can therefore explain why an RGB image with eight bits per channel needs twenty-four bits per pixel before compression. <a href="https://www.w3.org/TR/2025/REC-png-3-20250624/#11IHDR">W3C PNG, §11.2.1</a></p>
