@@ -83,6 +83,14 @@
       </section>
 
       <section>
+        <h2 id="connections">Connections to Other Chapters</h2>
+        <ul>
+          <li><a href="1.%20Digital%20Multimedia%20Representation.html">Chapter 1</a>：Sampling gives us the four pixel values in the 2×2 image. Interpolation uses those samples to estimate values on the new 4×4 grid.</li>
+          <li><a href="3.%20Geometric%20Image%20Transformations.html">Chapter 3</a>：When we rotate an image, an output pixel can map to a point between input pixels. As in the example at point P, bilinear interpolation uses the four surrounding pixels to estimate its value.</li>
+        </ul>
+      </section>
+
+      <section>
         <h2>Learning reflection</h2>
         <p>The four-pixel example helped me understand how two methods can produce different values at the same position. Nearest neighbor copies the closest pixel and gives 0. Bilinear interpolation uses all four surrounding values and gives 50. The difference matters in practice. The hard edges produced by nearest neighbor can suit pixel art, but can also make diagonals look stepped in an enlarged photo. The <a href="#ref-skimage">scikit-image documentation</a> confirms that Gaussian filtering before downsampling can reduce aliasing. When I choose a resizing method, I will first check whether the image is being enlarged or reduced and which details are important for its intended use.</p>
         <h2>AI and Source Use</h2>
