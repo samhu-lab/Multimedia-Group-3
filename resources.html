@@ -42,9 +42,9 @@
                 <li>
                     <strong>Information Technology – Digital Compression and Coding of Continuous-Tone Still Images – JPEG File Interchange Format (JFIF)</strong> ｜
                     ITU-T ｜ Technical standard T.871, 2011 ｜ Chapter 5 ｜
-                    This standard explains how JFIF uses YCbCr to represent color images.
-                    The conversion formulas show how RGB values are converted into
-                    the luma component Y′ and the two color-difference components Cb and Cr.
+                    This standard defines the JPEG File Interchange Format (JFIF)
+                    and provides mathematical formulas for converting between
+                    RGB and YCbCr color spaces.
                     <a href="https://www.itu.int/rec/T-REC-T.871-201105-I/en">ITU-T T.871 standard</a>
                 </li>
                 <li>
@@ -100,38 +100,40 @@
                 <li>
                     <strong>rgb2gray – Convert RGB Image or Colormap to Grayscale</strong> ｜
                     MathWorks ｜ MATLAB documentation ｜ Chapter 5 ｜
-                    The “Algorithms” section provides the weighted formula for converting
-                    RGB images to grayscale. It explains why pure red and pure green
-                    produce different brightness levels after grayscale conversion.
+                    This documentation explains how to convert RGB images into
+                    grayscale images using a weighted combination of red, green,
+                    and blue values. It also provides the conversion formula
+                    and MATLAB examples.
                     <a href="https://www.mathworks.com/help/matlab/ref/rgb2gray.html">MathWorks grayscale conversion documentation</a>
                 </li>
                 
                 <li>
                     <strong>rgb2hsv – Convert RGB Colors to HSV</strong> ｜
                     MathWorks ｜ MATLAB documentation ｜ Chapter 5 ｜
-                    This documentation explains how RGB values are converted into hue,
-                    saturation, and value. It helps explain how the HSV mask selects
-                    the blue areas of the Capoo image in Figure 5-1.
+                    This documentation explains how to convert RGB colors into
+                    hue, saturation, and value (HSV). It describes the meaning
+                    of each component and provides MATLAB examples.
                     <a href="https://www.mathworks.com/help/matlab/ref/rgb2hsv.html">MathWorks HSV conversion documentation</a>
                 </li>
                 
                 <li>
                     <strong>Recommended 8-Bit YUV Formats for Video Rendering</strong> ｜
                     Microsoft ｜ Technical documentation ｜ Chapter 5 ｜
-                    The “4:2:0 Formats” section explains how chroma resolution is
-                    reduced by half in both the horizontal and vertical directions.
-                    It supports the comparison between 4:4:4 and 4:2:0 sampling
-                    in Figure 5-2.
-                    <a href="https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering">Microsoft Learn chroma subsampling guide</a>
+                    This document introduces common 8-bit YUV video formats
+                    and explains how luma and chroma samples are arranged
+                    in different sampling formats, including 4:4:4, 4:2:2,
+                    and 4:2:0.
+                    <a href="https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering">Microsoft Learn YUV format guide</a>
                 </li>
                 
                 <li>
                     <strong>JpegPresets Module</strong> ｜
                     Pillow ｜ Python image processing documentation ｜ Chapter 5 ｜
-                    This documentation lists the 4:4:4, 4:2:2, and 4:2:0 chroma
-                    subsampling options available when saving JPEG images.
-                    It connects the example in Figure 5-2 with actual JPEG encoding settings.
-                    <a href="https://pillow.readthedocs.io/en/stable/reference/JpegPresets.html">Pillow JPEG subsampling settings</a>
+                    This documentation introduces JPEG encoding presets,
+                    quantization tables, and chroma subsampling options.
+                    It explains how to configure these settings when saving
+                    JPEG images in Python.
+                    <a href="https://pillow.readthedocs.io/en/stable/reference/JpegPresets.html">Pillow JPEG presets documentation</a>
                 </li>
                 <li>
                     <strong>Geometric Image Transformations</strong> ｜
@@ -182,11 +184,11 @@
                 <li>
                     <strong>Changing Colorspaces</strong> ｜
                     OpenCV ｜ OpenCV 4.13.0 Python tutorial ｜ Chapter 5 ｜
-                    The “Object Tracking” section demonstrates how to convert video
-                    frames to HSV, create a mask, and extract blue objects.
-                    The Capoo example in Figure 5-1 shows how the white areas
-                    in the mask correspond to the pixels retained in the final image.
-                    <a href="https://docs.opencv.org/4.13.0/df/d9d/tutorial_py_colorspaces.html">OpenCV blue object extraction tutorial</a>
+                    This tutorial demonstrates how to convert images between
+                    different color spaces using OpenCV. It also shows how to
+                    use HSV color ranges and binary masks to detect and extract
+                    blue objects from video frames.
+                    <a href="https://docs.opencv.org/4.13.0/df/d9d/tutorial_py_colorspaces.html">OpenCV color space conversion tutorial</a>
                 </li>
                 <li>
                     <strong>Fisheye Distortion Correction</strong> ｜
