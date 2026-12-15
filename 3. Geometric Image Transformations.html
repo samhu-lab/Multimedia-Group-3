@@ -136,7 +136,6 @@
         </ul>
 
         <h2>Learning Reflection</h2>
-        <h2>Learning Reflection</h2>
         <p>
           Working on this chapter helped me realize that geometric image transformation is fundamentally different from point processes that adjust brightness or color—instead of changing pixel intensity values (the range), it remaps the spatial domain of an image. By organizing the 2D transformation hierarchy from simple translation (2 D.O.F.) up to projective transformation (8 D.O.F.), I gained a clearer intuition for how increasing degrees of freedom trades off preserved geometric properties such as angles, parallelism, and straight lines. Most importantly, I learned that multiplying coordinates by a transformation matrix is only half the story: forward warping directly onto an output grid creates holes, overlaps, and aliasing, which is why practical systems rely on inverse warping combined with interpolation on the regular source grid.
         </p>
